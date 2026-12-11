@@ -371,6 +371,21 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
 @media(max-width:700px){.kpi b{font-size:16.5px;hyphens:manual}.kpi .kn0{margin-bottom:10px}.kpi span{white-space:normal;overflow:visible}.kpi>div{min-width:0}.kpi p{min-width:0}}
 .stack{grid-template-columns:minmax(0,1fr)!important}.stack .chart{margin-left:calc(-1 * var(--gut))}.stack .chart .tk{left:var(--gut)}@media(min-width:761px){.stack .chart .knav{left:calc(var(--gut) - 8px)}}.kpi>div{align-items:flex-start}
 .kpi b{min-height:2.3em;display:flex;align-items:flex-end}.kpi>div>p{width:100%}
+
+.chart,.stack .chart{margin:0 -1%!important;border-radius:18px}
+.chart::before{display:none}
+.stack .chart .tk{left:clamp(18px,2.4vw,36px)}
+@media(min-width:761px){.stack .chart .knav{left:clamp(10px,1.8vw,28px)}}
+:root[data-theme=dark] .chart{background:var(--card2);border:1px solid var(--line)}
+:root[data-theme=dark] .chart .ln{stroke:#f1eee8}
+:root[data-theme=dark] .chart circle[fill="#3d7bff"]{fill:#f1eee8}
+.pj summary h3{display:inline}
+.hl{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:10px;vertical-align:.35em;border:1px solid var(--line);border-radius:50%;color:var(--mut);transition:color .2s,border-color .2s}
+.hl svg{width:14px;height:14px}
+.hl:hover,.hl:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
+.lk .lu{display:none!important}
+.pa{font-size:12.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);overflow-wrap:anywhere}
+.pa:hover{text-decoration-color:currentColor}
 </style>
 </head>
 <body>
@@ -437,7 +452,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
 
 <section class="band tl" id="timeline" aria-labelledby="h-tl">
  <div class="in">
-  <div class="sh rv"><h2 id="h-tl">Timeline</h2><p>De julho a dezembro de 2026, do primeiro commit do Jarvis ao início do Gênesis. Antes disso, de setembro a dezembro de 2025, veio a contribuição no Spot Driver.</p></div>
+  <div class="sh rv"><h2 id="h-tl">Timeline</h2><p>De julho a dezembro de 2026, do primeiro commit do Jarvis ao início do Gênesis.</p></div>
   <div class="gantt" id="gantt"></div>
   <div class="ms" id="ms"></div>
  </div>
@@ -513,13 +528,13 @@ const P=[
   ch:['Dez 2026: documento de arquitetura e cronograma','Jan 2027: backend e V1 no ar','Fev 2027: operação de teste em paralelo','Mar–jun 2027: KPIs, alertas, forecast com ML e expansão']}
 ];
 /* gantt: início e fim em fração do mês, jul = 0 */
-const G0=[['Jarvis · Pulso (MVP)',.27,1.99],['Jarvis oficial',2.33,5.35],['Sentinela CCO',1.63,3.97],['HSE',2.93,4.8],['Spot Driver',null,null,'set–dez de 2025, antes desta janela'],['Nexus: Auto Desk',3.07,3.42],['Sistema de Absenteísmo',0,4.57],['Gênesis (2027)',5.23,6,null,'f']];const G=G0;
+const G0=[['Jarvis · Pulso (MVP)',.27,1.99],['Jarvis oficial',2.33,5.35],['Sentinela CCO',1.63,3.97],['HSE',2.93,4.8],['Spot Driver',null,null,'set–dez de 2025, antes desta janela'],['Nexus: Auto Desk',3.07,3.42],['Sistema de Absenteísmo',0,4.57],['Gênesis (2027)',5.23,6,null,'f']];const OCULTOS=['Spot Driver'];const G=G0.filter(r=>!OCULTOS.includes(r[0]));
 const MS=[
  ['Julho',[['09 jul','Primeira versão do Pulso, o MVP do Jarvis'],['13 jul','Pulso publicado, primeira versão estável'],['24 jul','Integração com planilhas passa a usar conta de serviço'],['28 jul','Motor de painéis reutilizável'],['31 jul','Sistema de Absenteísmo entra no menu do Jarvis']]],
  ['Agosto e setembro',[['20 ago','Início do Sentinela CCO'],['11 set','Jarvis oficial: servidor próprio e PostgreSQL com histórico'],['14 set','Login com segundo fator'],['29 set','Início do HSE']]],
  ['Outubro a dezembro',[['03 out','Início do Nexus: Digital Twin da esteira'],['13 out','Nexus: planta unificada com o maquinário'],['03 nov','HSE com alerta automático por e-mail'],['10 nov','Score Card no Jarvis, com sincronização diária'],['10 dez','Gênesis: documento de arquitetura e cronograma para 2027']]]
 ];
-const NX=[['Agora','Imagens dos projetos','Telas geradas a partir do código, com dados fictícios, revisadas antes de entrar.'],['2027','Gênesis','Backend e V1 em janeiro, operação de teste em fevereiro e expansão até junho de 2027.'],['Depois','Spot Driver','Descrição, arquitetura, tecnologias e imagens do Spot Driver.']];
+const NX=[['Agora','Imagens dos projetos','Telas geradas a partir do código, com dados fictícios, revisadas antes de entrar.'],['2027','Gênesis','Backend e V1 em janeiro, operação de teste em fevereiro e expansão até junho de 2027.'],['Depois','Spot Driver','Descrição, arquitetura, tecnologias e imagens do Spot Driver.']].filter(r=>!OCULTOS.includes(r[1]));
 const PF=[['Cargo','Associate Dados Pleno'],['Formação','Logística e Tecnologia'],['Experiência','Três anos de atuação profissional na área de dados do COP.'],['Idiomas','Inglês avançado (C1)']];
 const CN=[['SeaTalk','roberto.barboza@shopee.com'],['E-mail','<a href="mailto:robertobarboza1999@gmail.com">robertobarboza1999@gmail.com</a>'],['LinkedIn','<a href="https://www.linkedin.com/in/robertobarboza-dados" target="_blank" rel="noopener noreferrer">linkedin.com/in/robertobarboza-dados</a>'],['GitHub','<a href="https://github.com/robertobarboza" target="_blank" rel="noopener noreferrer">github.com/robertobarboza</a>']];
 
@@ -546,9 +561,11 @@ const body=p=>p.tbd?`<div class="l blk"><span class="lab m">Situação</span><p>
  `${p.im?`<div class="gal"><div class="gstrip">${p.im.map((m,k)=>`<button type="button" class="gth" data-g="${p.im.join(',')}" data-k="${k}" data-n="${p.n}" aria-label="Ampliar tela ${k+1} de ${p.im.length} de ${p.n}"><img src="img/${m}-t.webp" alt="" loading="lazy" decoding="async"></button>`).join('')}</div><p class="gnote m">Telas geradas a partir do código, com dados fictícios.</p></div>`:''}<div class="l">${p.rl?`<div class="blk"><span class="lab m">Papel</span><p>${p.rl}</p></div>`:''}${p.ph?`<div class="blk"><span class="lab m">Fases</span><ul class="ph">${p.ph.map(f=>`<li><b>${f[0]}</b> <em>${f[1]}</em><br>${f[2]}</li>`).join('')}</ul></div>`:''}<div class="blk"><span class="lab m">Problema</span><p>${p.pb}</p></div><div class="blk"><span class="lab m">Solução</span><p>${p.so}</p></div>${p.ch.length?`<div class="blk"><span class="lab m">Capítulos</span><ul>${p.ch.map(c=>`<li>${c}</li>`).join('')}</ul></div>`:''}<div class="blk"><span class="lab m">Resultados</span><p class="res">${p.fut?'Em desenvolvimento.':p.re||ND}</p></div></div>
  <div class="r"><div class="blk"><span class="lab m">Arquitetura</span><div class="arch">${STG.map((s,j)=>p.a[j]?`<div><b>${s}</b><span>${p.a[j]}</span></div>`:`<div class="x"><b>${s}</b><span><em>${ND}</em></span></div>`).join('')}</div></div><div class="blk"><span class="lab m">Tecnologias</span><div class="tags">${p.k.length?p.k.map(t=>`<span>${t}</span>`).join(''):`<p class="res">${ND}</p>`}</div></div></div>`;
 const PID=['jarvis','sentinela-cco','spot-driver','hse','nexus','absenteismo','genesis'];
-$('pl').innerHTML=P.map((p,i)=>`<details class="pj${p.tbd?' tbd':''}${p.fut?' fut':''}" id="${PID[i]}"><summary><span class="no m">${pad(i+1)}</span><div><h3>${p.n}</h3><p class="sub">${p.s}</p>${p.rs?`<p class="rl">${p.rs}</p>`:''}</div>${stk(p,i)}<span class="pr m">${per(p)}</span><span class="tg" aria-hidden="true"></span></summary><div class="body"><div class="lk"><button type="button" class="cl m" data-id="${PID[i]}" aria-label="Copiar link de ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Copiar link</span></button><code class="lu m" hidden></code></div>${body(p)}</div></details>`).join('');
+for(let h=P.length-1;h>=0;h--)if(OCULTOS.includes(P[h].n)){P.splice(h,1);PID.splice(h,1)}
+$('pl').innerHTML=P.map((p,i)=>`<details class="pj${p.tbd?' tbd':''}${p.fut?' fut':''}" id="${PID[i]}"><summary><span class="no m">${pad(i+1)}</span><div><h3>${p.n}</h3><a class="hl" href="#${PID[i]}" aria-label="Link direto para ${p.n}" title="Link direto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></a><p class="sub">${p.s}</p>${p.rs?`<p class="rl">${p.rs}</p>`:''}</div>${stk(p,i)}<span class="pr m">${per(p)}</span><span class="tg" aria-hidden="true"></span></summary><div class="body"><div class="lk"><button type="button" class="cl m" data-id="${PID[i]}" aria-label="Copiar link de ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Copiar link</span></button><code class="lu m" hidden></code><a class="pa m" data-id="${PID[i]}" href="#${PID[i]}"></a></div>${body(p)}</div></details>`).join('');
 
 {const BASE=location.origin+location.pathname+'#';
+document.querySelectorAll('.pa').forEach(a=>{a.href=BASE+a.dataset.id;a.textContent=BASE.replace(/^https?:\/\//,'')+a.dataset.id});document.querySelectorAll('.hl').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');if(location.hash===id){const d=document.querySelector(id);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}else location.hash=id}));
 const openH=(smooth)=>{const h=decodeURIComponent(location.hash.slice(1));if(!PID.includes(h))return;const d=document.getElementById(h);if(!d)return;d.open=true;requestAnimationFrame(()=>setTimeout(()=>d.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'}),60))};
 let lastH=location.hash;window.addEventListener('hashchange',()=>{lastH=location.hash;openH(true)});window.addEventListener('popstate',()=>{if(location.hash!==lastH){lastH=location.hash;openH(true)}});
 if(document.readyState==='complete')openH(false);else window.addEventListener('load',()=>openH(false));
@@ -736,7 +753,7 @@ const D={
 'Dez 2026: documento de arquitetura e cronograma':'Dec 2026: architecture document and roadmap','Jan 2027: backend e V1 no ar':'Jan 2027: backend and V1 live','Fev 2027: operação de teste em paralelo':'Feb 2027: parallel test run','Mar–jun 2027: KPIs, alertas, forecast com ML e expansão':'Mar–Jun 2027: KPIs, alerts, ML forecasting and rollout',
 'Em desenvolvimento.':'In development.',
 'Cadastros, premissas, plano diário e painel intraday':'Master data, assumptions, daily plan and intraday dashboard','API com escritas controladas, perfis e aprovações':'API with controlled writes, roles and approvals','PostgreSQL com 7 schemas e migrations':'PostgreSQL with 7 schemas and migrations','Ingestão horária e recálculo intraday':'Hourly ingestion and intraday recalculation','Forecast baseline, depois ETS e modelos de ML':'Baseline forecast, then ETS and ML models',
-'De julho a dezembro de 2026, do primeiro commit do Jarvis ao início do Gênesis. Antes disso, de setembro a dezembro de 2025, veio a contribuição no Spot Driver.':'From July to December 2026, from the first Jarvis commit to the start of Genesis. Before that, from September to December 2025, came the Spot Driver contribution.',
+'De julho a dezembro de 2026, do primeiro commit do Jarvis ao início do Gênesis.':'From July to December 2026, from the first Jarvis commit to the start of Genesis.',
 'Projeto':'Project','hoje':'today','Jarvis oficial':'Official Jarvis','set–dez de 2025, antes desta janela':'Sep–Dec 2025, before this window','Gênesis (2027)':'Genesis (2027)',
 'Julho':'July','Agosto e setembro':'August and September','Outubro a dezembro':'October to December',
 'Primeira versão do Pulso, o MVP do Jarvis':'First version of Pulso, the Jarvis MVP','Pulso publicado, primeira versão estável':'Pulso launched, first stable version','Integração com planilhas passa a usar conta de serviço':'Spreadsheet integration moves to a service account','Motor de painéis reutilizável':'Reusable dashboard engine','Sistema de Absenteísmo entra no menu do Jarvis':'Absenteeism System added to the Jarvis menu',
