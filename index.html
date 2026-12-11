@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roberto Barboza · Dados &amp; Engenharia de Sistemas</title>
+<meta name="description" content="Portfólio de Roberto Barboza, Associate de Dados Pleno: projetos de dados, automação e sistemas para a operação logística.">
+<meta property="og:title" content="Roberto Barboza · Dados &amp; Engenharia de Sistemas">
+<meta property="og:description" content="Portfólio de projetos de dados, automação e sistemas para a operação logística.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertobarboza.github.io/">
+<link rel="canonical" href="https://robertobarboza.github.io/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0C51.6 38 62 48.4 100 50C62 51.6 51.6 62 50 100C48.4 62 38 51.6 0 50C38 48.4 48.4 38 50 0Z' fill='%231249a6'/></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADDklEQVR42s1Xz2+UVRQ95743TilY0ymdGEgMNWoMbFsWblpc1CZtQgh2YGOiC+Q/YDv239AVESL2RwiLJk0X0tkYEsrSplEjhAUxUxiSQWSa733vuJgOMiFQ5xs69Szf++6957vv3vvOA7KgLAOAwuTVk+989sMEAGB23mVx5TMR2FggAKQWj9Isogv4boyNbEAp9o2AZEV0CctkVR0mABAaIzT24lpvMlDcEpoMPnxprUMwY+6J0W99YfjQ7wBQ2/rrA6x/HUCqB0cgA6nDxYEROHcEzh05XBwYaQaX7T2B8TUDxJTxNK3P0/p8yngaEJt7e02guCWAQtRZKAAKQNRZgMpSB53VwPhNj8qpUJj6/nP6gz8qPBMA0B+gwtNztZUvFlvfvHkCO44HJr8reP/2OumPKd1uEnB5SuFeCE9G66sXap2QcK8lVy4b8I3Dl8eAy1+lA5PzBe/zK7S3TihtCKSBJGIQXV/BmPs0N1Ja2v5p5mmbbaWyS5CNE2wbMsUtYaHUNmMHp6+dJ9wc6T5S+DuC1l4/ipG+36T0VyEtP14+f61tf3bePffdwvFfxNf1emH6+sdCMk3pDF3uE0BQ2I4g7RU2kT5vAKE0+VnkdSK3XFs+s/mqGcHC5NWTzOXeTWMaTRqi+dEYk+M09z6k9+j7DEqbgUGAu3SOEAGBPm+gg0IjgryvmP5hlttQDOuRfOTMmZLkTyOtfyeFRK+wE4u0/v0/ApRlLYHR+yKcFXdpQ2JtwjCxFjE3F5ttqBVabkzh2b+ZkCL9AVNMbofAqfpqqYZy2V6wFQD9LwfRf78LKqcCxm/6+uqFGmJyCbTWXwk0ISaXOg2eDTvqd3Dqyq2hmUUNzSxqcOrKrazKuPPbsDpMQIRxCfQAPWBcAsQssqxzApWJCFBOdkOxERQbwcluAFRzb88VESMkPqzW7yJNHyBNHzys1u9CIsBeEABQWjDcuZiI2BSxiTsXE5QWMvnKpopbZy389tJaL2W5wNvdyvKuXkZkrHbb1V0RiGCelPaNABSfMFpXPv4BQ6u1etUEF10AAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#f1eee8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Editorial experimental + neo-brutalismo sofisticado.
+   Papel, navy e cobalto; Playfair Display para personalidade, DM Sans para o resto.
+   Assinatura: tipografia editorial, colagem fotográfica e geometria cobalto. */
+:root{color-scheme:light;
+ --bg:#f1eee8;--ink:#101b30;--blue:#1249a6;--mut:#666873;--line:rgba(16,27,48,.18);--line2:rgba(16,27,48,.1);
+ --card:#fff;--card2:#f7f5f0;--hatch:#e6e2da;--navy:#101b30;--navy2:#0b1426;--onnavy:#f1eee8;--onnavy2:#a9b1c0;--nline:rgba(241,238,232,.14);
+ --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+ --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+ --max:1500px;--gut:max(5.2vw,20px)}
+:root[data-theme=dark]{color-scheme:dark;
+ --bg:#0e1626;--ink:#f1eee8;--blue:#6f9bff;--mut:#a5adbb;--line:rgba(241,238,232,.2);--line2:rgba(241,238,232,.1);
+ --card:#16213a;--card2:#131d33;--hatch:#1d2944;--navy:#070d19;--navy2:#050a14}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .33 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=dark] body::before{mix-blend-mode:screen;opacity:.12}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.m{font:500 12.5px/1.5 var(--sans);letter-spacing:.02em}
+.in{max-width:var(--max);margin:0 auto;position:relative}
+.band{padding:clamp(80px,10vw,136px) var(--gut)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:70;background:var(--ink);color:var(--bg);padding:10px 14px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.star{display:block;color:var(--blue)}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:40;padding:0 var(--gut);background:transparent;transition:background .35s,box-shadow .3s}
+.bar.sc{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 1px 0 var(--line)}
+.bar .in{display:flex;align-items:center;gap:clamp(16px,3vw,40px);height:84px}
+.brand{display:flex;align-items:center;gap:18px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.brand .star{width:30px;height:30px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.brand:hover .star{transform:rotate(90deg)}
+.rule{flex:1;height:1px;background:var(--line);max-width:340px}
+nav{margin-left:auto;display:flex;align-items:center}
+.nav{display:flex;gap:clamp(22px,3vw,44px);list-style:none;margin:0;padding:0}
+.nav a{position:relative;display:block;padding:10px 0;text-decoration:none;font-size:15px;font-weight:500;color:var(--mut);transition:color .2s}
+.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav a[aria-current]::after,.nav a:hover::after{transform:scaleX(1)}
+.lg{display:flex;height:44px;border:1px solid var(--line);border-radius:22px;padding:3px;flex:none;margin-right:8px}.lg button{min-width:40px;border:0;border-radius:19px;background:none;color:var(--mut,#666873);font-family:inherit;font-size:12px;font-weight:600;line-height:1;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}.lg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lg button:focus-visible{outline:2px solid #1249A6;outline-offset:2px}
+.lk{grid-column:2/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:0 0 -8px}.cl{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mut);font-size:12px;letter-spacing:.04em;cursor:pointer;transition:color .2s,border-color .2s}.cl svg{width:15px;height:15px}.cl:hover,.cl.ok{color:var(--blue);border-color:var(--blue)}.cl:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.lu{font-size:12px;color:var(--mut);overflow-wrap:anywhere;user-select:all}
+.ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:border-color .2s,transform .3s}
+.ico:hover{border-color:var(--ink)}
+.ico svg{width:18px;height:18px}
+.tt .sun{display:none}:root[data-theme=dark] .tt .sun{display:block}:root[data-theme=dark] .tt .moon{display:none}
+.mb{display:none}
+
+/* capa */
+.hero{padding:0 var(--gut);margin-top:-84px}
+.hero>.in{container-type:inline-size;padding-right:clamp(0px,3.8vw,72px)}
+.hgrid{position:relative;min-height:max(560px,45.4cqi);padding-top:84px;display:flex;align-items:center}
+.copy{position:relative;z-index:2;width:46%;padding-bottom:12px}
+.ey{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;margin-bottom:clamp(20px,2.4vw,32px)}
+.ey::after{content:"";width:min(180px,18vw);height:1px;background:var(--ink);opacity:.5}
+h1.nm{line-height:.9;margin:0 0 clamp(22px,2.4cqi,36px) -.03em;font-size:8.6cqi}
+h1.nm span{display:block;overflow:hidden;padding-bottom:.06em}
+h1.nm b{display:block;font-weight:inherit}
+h1.nm .a{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;font-size:1.2em}
+h1.nm .b{font-family:"Archivo",var(--sans);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;color:var(--blue);letter-spacing:-.012em;line-height:.86;margin-top:.02em;font-size:.93em}
+.lede{max-width:min(39cqi,600px);font-size:clamp(16px,1.25cqi,19px);line-height:1.6;color:var(--mut)}
+.lede strong{color:var(--ink);font-weight:700}
+.go{display:inline-flex;align-items:center;gap:18px;margin-top:clamp(26px,3vw,40px);text-decoration:none;font-weight:600;font-size:16px}
+.go i{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;transition:background .3s,transform .3s}
+.go i svg{width:18px;height:18px}
+.go::after{content:"";width:min(170px,14vw);height:1px;background:var(--line);transition:width .4s,background .3s}
+.go:hover i{background:var(--blue);transform:translateX(4px)}
+.go:hover::after{background:var(--ink)}
+
+/* colagem */
+.art{position:absolute;left:40.5%;bottom:0;width:63%;aspect-ratio:902/650;z-index:1}
+.art>*{position:absolute;will-change:transform}
+.art .blk{left:17.5%;top:0;width:29.2%;height:56.6%;background:radial-gradient(120% 80% at 30% 105%,#1d3f9e 0%,transparent 60%),linear-gradient(180deg,#06112c 0%,#0a1a44 60%,#13308a 100%)}
+.art .blk::after,.art .cir::after,.art .cir2::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.32;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:220px}
+.art .cir,.art .cir2{left:22.1%;top:16.6%;width:65.8%;aspect-ratio:1;border-radius:50%}
+.art .cir{clip-path:inset(0 0 0 37.4%);background:radial-gradient(90% 90% at 85% 80%,#3159b3 0%,#21408e 35%,transparent 70%),linear-gradient(200deg,#1d3473 0%,#14254f 45%,#101c3a 100%)}
+.art .cir2{clip-path:inset(0 62.6% 56.2% 0);background:#030a1a}
+.art .cir2::after{opacity:.18}
+.art .ring{left:46.7%;top:34.5%;width:52.3%;aspect-ratio:1;border-radius:50%;border:1px solid var(--ink);opacity:.75}
+.art .mtn{left:-3.1%;top:33.8%;width:101.3%;height:auto}
+.art .st{left:79.7%;top:18.8%;width:13.5%;height:auto;color:#15317d}:root[data-theme=dark] .art .st{color:var(--blue)}
+.scr{position:absolute;left:calc(100% + clamp(14px,2.4vw,44px));bottom:0;display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;font-size:12px;letter-spacing:.14em;color:var(--mut)}
+.scr span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.scr span::after{content:"";display:inline-block;height:44px;width:1px;background:var(--line);margin-top:12px;vertical-align:middle}
+
+/* indicadores */
+.kpi{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--card) 40%,var(--bg));margin:0 -1%}
+.kpi>div{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);padding:clamp(20px,2.2vw,30px) clamp(18px,2.4vw,36px)}
+.kpi>div+div{border-left:1px solid var(--line);background-clip:padding-box}
+.kpi svg{width:34px;height:34px;color:var(--blue);flex:none;stroke-width:1.3}
+.kpi b{display:block;font:600 clamp(20px,1.65vw,26px)/1.15 var(--serif);letter-spacing:-.01em}.kpi .kn0{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--blue);margin-bottom:14px}.kpi .kn0::after{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-left:10px;opacity:.6}
+.kpi span{display:block;margin-top:10px;font-size:14px;line-height:1.3;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* stack */
+.stack{display:grid;grid-template-columns:minmax(0,49%) minmax(0,1fr);column-gap:3%;align-items:start;margin-top:22px}
+.stack>div:first-child{padding-top:36px}
+.lb{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+.lb::after{content:"";flex:1;height:1px;background:var(--line)}
+.sl{display:flex;flex-wrap:wrap;gap:12px 0;list-style:none;margin:22px 0 0;padding:0;font-size:17px;font-weight:500}
+.sl li{display:flex;align-items:center}
+.sl li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);margin:0 clamp(12px,1.5vw,22px)}
+.chart{position:relative;height:clamp(176px,13vw,220px);background:var(--navy);overflow:hidden;margin-right:calc(-1 * var(--gut) - clamp(0px,3.8vw,72px))}
+.chart::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 140% at 80% 0%,rgba(18,73,166,.55),transparent 60%)}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.tk{position:absolute;left:clamp(18px,2.2vw,32px);top:clamp(16px,1.6vw,24px);z-index:2;max-width:40%;transition:opacity .35s,transform .35s}
+.tk.out{opacity:0;transform:translateY(6px)}
+.chart .cap{display:block;font-size:12px;letter-spacing:.06em;color:var(--onnavy2)}
+.kn{margin-top:10px;font-size:15px;line-height:1.35;font-weight:600;color:var(--onnavy)}
+.kd{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.kd b{font:500 clamp(32px,3vw,44px)/1 var(--sans);color:#fff;letter-spacing:-.01em}
+.kd span{font-size:12.5px;color:var(--onnavy2)}
+.knav{position:absolute;left:clamp(14px,1.8vw,28px);bottom:10px;z-index:3;display:flex;align-items:center;gap:6px}
+.kdots{display:flex;gap:0}
+.ka{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(241,238,232,.35);background:transparent;color:var(--onnavy);cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ka::before{content:"";width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateX(-1.5px) rotate(45deg)}
+.ka.bk::before{transform:translateX(1.5px) rotate(-135deg)}
+.ka:hover{background:#1249a6;border-color:#1249a6}
+.chart :focus-visible{outline:2px solid var(--onnavy);outline-offset:2px}
+.chart .vl{font:500 11px var(--sans);fill:#c9d2e4}
+.chart .vl.last{font-weight:700;fill:#fff;font-size:12.5px}
+.ktip{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-130%);background:#f1eee8;color:#101b30;font:600 12px/1.2 var(--sans);padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.ktip.on{opacity:1}
+.kdots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.kdots button::before{content:"";width:16px;height:2px;background:rgba(241,238,232,.28);transition:background .3s,width .3s}
+.kdots button[aria-current]::before{background:#6f9bff;width:22px}
+.chart .ln{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.75,.2,1)}
+
+/* títulos de seção */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);align-items:end;padding-top:20px;border-top:1px solid var(--ink);margin-bottom:clamp(36px,4.5vw,60px)}
+.sh h2{font:700 clamp(44px,5.6vw,84px)/.95 var(--serif);letter-spacing:-.025em}
+.sh h2 em{font-style:normal;font-family:var(--sans);font-weight:800;color:var(--blue);letter-spacing:-.04em}
+.sh p{font-size:17px;line-height:1.6;color:var(--mut);max-width:48ch}
+
+/* projetos */
+.pl{border-top:1px solid var(--ink)}
+details.pj{border-bottom:1px solid var(--line)}
+details.pj summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,280px) 96px 44px;column-gap:clamp(14px,2.2vw,32px);align-items:center;padding:26px 0}
+details.pj summary::-webkit-details-marker{display:none}
+.pj .no{align-self:start;padding-top:.9em;color:var(--mut);font-variant-numeric:tabular-nums}
+.pj h3{font:700 clamp(30px,3.4vw,48px)/1.02 var(--serif);letter-spacing:-.02em;transition:transform .4s cubic-bezier(.2,.7,.2,1),color .3s}
+.pj .sub{margin-top:10px;color:var(--mut);font-size:16px;line-height:1.5;max-width:50ch}
+.pj .pr{color:var(--mut);text-align:right}
+.pj .tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);position:relative;justify-self:end;transition:background .3s,border-color .3s}
+.pj .tg::before,.pj .tg::after{content:"";position:absolute;left:14px;right:14px;top:21px;height:1.5px;background:var(--ink);transition:transform .3s,background .3s}
+.pj .tg::after{transform:rotate(90deg)}
+.pj[open] .tg{background:var(--ink)}.pj[open] .tg::before,.pj[open] .tg::after{background:var(--bg)}
+.pj[open] .tg::after{transform:rotate(0)}
+.pj summary:hover h3,.pj summary:focus-visible h3{transform:translateX(10px);color:var(--blue)}
+.pj summary:hover .no,.pj[open] .no{color:var(--blue)}
+.stk{position:relative;height:clamp(128px,11.5vw,158px);touch-action:pan-y}
+.cs{position:absolute;inset:0}
+.stk .c{position:absolute;inset:8px 11%;background:var(--card);border:1px solid var(--ink);box-shadow:0 16px 28px -20px rgba(16,27,48,.7);transform:translate(calc(var(--x) + var(--mx,0px)*var(--d)),calc(var(--y) + var(--my,0px)*var(--d))) rotate(var(--r));transition:transform .7s cubic-bezier(.2,.75,.2,1),background .35s}
+.stk .c[data-s="0"]{z-index:1}.stk .c[data-s="1"]{z-index:2}.stk .c[data-s="2"]{z-index:3}
+.stk .c::before{content:"";position:absolute;inset:7px;border:1px solid var(--line2)}
+.stk .c img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;object-position:left top;display:block}
+.gal{grid-column:2/-1;margin-bottom:24px}.gstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.gth{flex:0 0 auto;width:clamp(150px,14vw,200px);aspect-ratio:16/10;padding:0;border:1px solid var(--ink);background:var(--card);cursor:zoom-in;overflow:hidden;scroll-snap-align:start}.gth img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .4s}.gth:hover img{transform:scale(1.05)}.gth:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.gnote{font-size:12px;color:var(--mut);margin:8px 0 0}
+.lbx{position:fixed;inset:0;z-index:100;background:rgba(10,16,30,.88);display:grid;grid-template-columns:64px 1fr 64px;align-items:center;padding:24px}.lbx[hidden]{display:none}.lbx figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}.lbx img{max-width:100%;max-height:calc(100vh - 110px);border:1px solid rgba(255,255,255,.25);background:#fff}.lbx figcaption{color:#d3d8e2;font:500 13px/1.4 var(--sans)}.lbx button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:22px;cursor:pointer;justify-self:center}.lbx .lx{position:absolute;top:18px;right:18px}.lbx button:hover{background:rgba(255,255,255,.12)}
+@media(max-width:700px){.lbx{grid-template-columns:44px 1fr 44px;padding:12px}.lbx button{width:40px;height:40px}}
+.stk .c svg{position:absolute;inset:16px 14px 30px;width:calc(100% - 28px);height:calc(100% - 46px)}
+.stk .c span,.stk .c i{position:absolute;font:500 11px/1 var(--sans);letter-spacing:.02em;background:var(--card);transition:opacity .3s}
+.stk .c span{left:12px;bottom:9px;color:var(--mut);padding-right:4px}
+.stk .c i{right:12px;top:9px;font-style:normal;color:var(--blue);font-weight:700;padding-left:4px}
+.stk .c:not([data-s="2"]) span,.stk .c:not([data-s="2"]) i{opacity:0}
+.pj summary:hover .c,.pj summary:focus-visible .c,.pj[open] .c{--x:var(--hx);--y:var(--hy);--r:var(--hr)}
+.pj.tbd .c{background:repeating-linear-gradient(135deg,var(--card) 0 9px,var(--hatch) 9px 10px)}
+.pj.tbd h3{color:var(--mut)}
+.sa{position:absolute;top:50%;z-index:5;width:36px;height:36px;margin-top:-18px;padding:0;border-radius:50%;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s,transform .2s}
+.sa::before{content:"";width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateX(-2px) rotate(45deg)}
+.sa.bk::before{transform:translateX(2px) rotate(-135deg)}
+.sa.fw{right:0}.sa.bk{left:0;opacity:0}
+.sa:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.sa:focus-visible{opacity:1}
+.pj summary:hover .sa.bk,.stk:focus-within .sa.bk,.pj[open] .sa.bk{opacity:1}
+@media(hover:none){.sa.bk{opacity:1}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.body{display:grid;grid-template-columns:56px repeat(2,minmax(0,1fr));column-gap:clamp(14px,2.2vw,32px);row-gap:28px;padding:6px 0 44px}
+.body .l{grid-column:2}.body .r{grid-column:3}
+.blk+.blk{margin-top:24px}
+.lab{display:block;color:var(--blue);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.blk p{font-size:16px;line-height:1.65;max-width:56ch}
+.blk ul{margin:0;padding:0;list-style:none}
+.blk li{padding:8px 0;border-top:1px solid var(--line2);font-size:15px}
+.arch{border-top:1px solid var(--ink)}
+.arch div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:15px;line-height:1.45}
+.arch b{font-weight:600;font-size:13px;line-height:1.75}
+.arch div.x{color:var(--mut)}
+.arch div.x em{font-style:normal;background:repeating-linear-gradient(135deg,transparent 0 5px,var(--hatch) 5px 6px);padding:0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;line-height:1.4;font-weight:500}
+.res{font-size:15px;color:var(--mut)}
+
+/* timeline */
+.tl{background:var(--navy);color:var(--onnavy2)}
+.tl .sh{border-color:var(--onnavy)}.tl .sh h2{color:var(--onnavy)}.tl .sh h2 em{color:#7ea4ff}.tl .sh p{color:var(--onnavy2)}
+.tl :focus-visible{outline-color:var(--onnavy)}
+.gantt{border-top:1px solid var(--nline)}
+.gh,.gr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);column-gap:24px;align-items:center}
+.gh{padding:10px 0;color:var(--onnavy2)}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.months span{border-left:1px solid var(--nline);padding-left:8px}
+.months em{position:absolute;left:89.2%;top:0;transform:translateX(-50%);font-style:normal;color:#fff;background:#1249a6;border-radius:999px;padding:0 8px}
+.gr{border-top:1px solid var(--nline);padding:13px 0;font-size:15px;color:var(--onnavy);font-weight:600}
+.track{position:relative;height:26px;background:linear-gradient(90deg,var(--nline) 1px,transparent 1px) 0 0/calc(100%/6) 100%}
+.track i{position:absolute;top:8px;height:10px;border-radius:999px;background:var(--onnavy);transform-origin:left;transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+.gantt:not(.on) .track i{transform:scaleX(0)}
+.track i.f{background:repeating-linear-gradient(90deg,var(--onnavy) 0 6px,transparent 6px 10px)}
+.ph{list-style:none;margin:0;padding:0}.ph li{padding:8px 0;border-top:1px solid var(--line,rgba(16,27,48,.12))}.ph li:first-child{border-top:0;padding-top:0}.ph em{font-style:normal;color:var(--mut);font-size:.9em}
+.track em{position:absolute;top:2px;font-size:12.5px;line-height:22px;font-style:normal;color:var(--onnavy2);white-space:nowrap}
+.now{position:absolute;top:0;bottom:0;width:1px;background:#6f9bff}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(16px,3vw,40px);margin-top:clamp(56px,6vw,88px)}
+.ms h3,.nx h3{font:700 24px/1.2 var(--serif);color:var(--onnavy);margin-bottom:14px}
+.ms ol,.nx ol{list-style:none;margin:0;padding:0}
+.ms li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-top:1px solid var(--nline);padding:11px 0;font-size:15px;line-height:1.45;color:#d3d8e2}
+.ms li b{font-size:13px;line-height:1.75;font-weight:600;color:#7ea4ff}
+.nx{margin-top:clamp(56px,6vw,88px);border-top:1px solid var(--onnavy);padding-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:clamp(16px,3vw,40px)}
+.nx ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(16px,3vw,40px)}
+.nx li{border-top:1px solid var(--nline);padding:12px 0}
+.nx li .m{display:block;color:#7ea4ff;margin-bottom:6px;font-weight:600}
+.nx li b{display:block;color:var(--onnavy);font-weight:600;font-size:16px}
+.nx li span{display:block;margin-top:4px;font-size:14.5px;line-height:1.55}
+
+/* contato */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);row-gap:40px;align-items:start}
+.who{container-type:inline-size;width:100%;display:grid;gap:clamp(24px,3vw,40px);justify-items:start}
+.pt{position:relative;margin:0;width:clamp(180px,17vw,248px);aspect-ratio:1}
+.pt::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px solid var(--blue)}
+.pt::after{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(from 200deg,var(--blue) 0 25%,transparent 25%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px))}
+.pt img,.pt .ph{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}.pt img{background:var(--line2)}
+.pt .ph{display:grid;place-content:center;justify-items:center;gap:10px;background:var(--ink);color:var(--onnavy2,#b9c1d0);filter:none}
+.pt .ph svg{width:30%;color:#7ea4ff}.pt .ph span{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.pt .pst{position:absolute;right:-2%;top:2%;width:22%;color:var(--blue);background:var(--bg);border-radius:50%;padding:4%;box-sizing:border-box}
+.pj .rl{display:flex;gap:8px;align-items:baseline;margin-top:10px;font:600 14.5px/1.45 var(--sans);color:var(--blue);max-width:62ch}.pj .rl::before{content:"↗";font-weight:700}.pj.fut .rl::before{content:"→"}
+.ct .q{font:700 min(7.2cqi,46px)/1.06 var(--serif);letter-spacing:-.02em}
+.ct .q span{display:block;white-space:nowrap;font-family:var(--sans);font-weight:800;color:var(--blue);letter-spacing:-.035em}
+.ct .q .star{width:clamp(44px,4vw,60px);height:auto;margin-bottom:24px}
+.ct .dls{display:grid;gap:36px}
+.ct dl{display:grid;grid-template-columns:130px minmax(0,1fr);margin:0;border-top:1px solid var(--ink)}
+.ct dt,.ct dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line2);font-size:15.5px}
+.ct dt{color:var(--mut)}
+.ct dd{font-weight:500;overflow-wrap:anywhere}
+.ct dd a{text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
+.ct dd a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+footer{padding:26px var(--gut);border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:var(--mut)}
+
+/* entrada */
+@media(prefers-reduced-motion:no-preference){
+ h1.nm b{animation:up 1.1s cubic-bezier(.2,.8,.15,1) both}
+ h1.nm span+span b{animation-delay:.1s}
+ .ey,.lede,.go{animation:fade .9s cubic-bezier(.2,.7,.2,1) both}.lede{animation-delay:.3s}.go{animation-delay:.42s}
+ .art .blk{animation:fade 1.2s .15s both}.art .cir{animation:pop 1.3s .05s cubic-bezier(.2,.8,.2,1) both}.art .mtn{animation:rise 1.3s .3s cubic-bezier(.2,.8,.2,1) both}.art .st{animation:spin 1.6s .5s cubic-bezier(.2,.8,.2,1) both}
+ .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+ .rv.on{opacity:1;transform:none}
+ .kpi>div{animation:fade .8s .55s cubic-bezier(.2,.7,.2,1) both}.kpi>div:nth-child(2){animation-delay:.63s}.kpi>div:nth-child(3){animation-delay:.71s}.kpi>div:nth-child(4){animation-delay:.79s}
+ @keyframes up{from{transform:translateY(105%)}}
+ @keyframes fade{from{opacity:0;transform:translateY(12px)}}
+ @keyframes pop{from{opacity:0;transform:scale(.9)}}
+ @keyframes rise{from{opacity:0;transform:translateY(40px)}}
+ @keyframes spin{from{opacity:0;transform:rotate(-90deg) scale(.6)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* responsivo */
+@media(max-width:1560px){.art .blk{top:calc(84px + 1%);height:calc(56.6% - 84px)}}
+@media(max-width:1080px){
+ .rule{display:none}
+ .scr{display:none}
+ .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi>div:nth-child(3){border-left:0}.kpi>div:nth-child(n+3){border-top:1px solid var(--line)}
+ .kpi>div:nth-child(3){border-left:0}
+ details.pj summary{grid-template-columns:48px minmax(0,1fr) 90px 44px}
+ .stk{grid-column:2/4;grid-row:2;width:min(100%,400px);margin-top:18px}
+ .pj .tg{grid-column:4;grid-row:1}
+ .ms{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}
+ .nx{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px){
+ .hero>.in{padding-right:0}
+ .hgrid{display:block;min-height:0;padding-top:calc(84px + 24px)}
+ .copy{width:auto}
+ h1.nm{font-size:15.5cqi}
+ .lede{max-width:40ch;font-size:18px}
+ .art{position:relative;left:auto;width:min(100%,640px);margin:32px auto 0}
+ .kpi{margin:0}
+ .stack{grid-template-columns:minmax(0,1fr);row-gap:28px}
+ .stack>div:first-child{padding-top:24px}
+ .chart{margin-right:calc(-1 * var(--gut))}
+}
+@media(max-width:760px){
+ .bar .in{height:68px}
+ .brand{font-size:11px;letter-spacing:.24em;gap:12px}.brand .star{width:24px;height:24px}
+ .mb{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+ .mb i{display:block;width:16px;height:8px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .25s}
+ .mb[aria-expanded=true] i{transform:scaleY(.15)}
+.lg{height:40px;margin-right:2px}.lg button{min-width:34px}
+ nav{gap:10px}
+ .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px var(--gut) 22px}
+ .nav.open{display:flex}
+ .nav a{font:700 26px/1.2 var(--serif);padding:14px 0;border-top:1px solid var(--line2);color:var(--ink)}
+ .nav a::after{display:none}
+ .nav a[aria-current]{color:var(--blue)}
+ .ey{letter-spacing:.26em;font-size:11px}
+ h1.nm{font-size:17cqi}
+ .hero{margin-top:-68px}.hgrid{padding-top:calc(68px + 20px)}
+ .chart{margin-left:calc(-1 * var(--gut))}
+ .sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;font-size:16px}.sl li::before,.sl li+li::before{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--blue);margin:0 10px 0 0;flex:none}
+ .art{aspect-ratio:1/.92}
+ .kpi>div{flex-direction:column;align-items:flex-start;gap:12px}
+ .chart{height:260px}.tk{max-width:none;right:18px}.knav{left:auto;right:8px;top:8px;bottom:auto}.kdots{display:none}
+ .kpi span{font-size:13px}
+ .sh{grid-template-columns:minmax(0,1fr);row-gap:16px}
+ details.pj summary{grid-template-columns:34px minmax(0,1fr) 44px;padding:22px 0}
+ .pj .pr{grid-column:2;grid-row:2;text-align:left;margin-top:10px}
+ .pj .pr br{display:none}
+ .stk{grid-column:2/4;grid-row:3;height:140px}
+ .pj .tg{grid-column:3}
+ .body{grid-template-columns:minmax(0,1fr)}.body .l,.body .r,.body .gal,.body .lk{grid-column:1}
+ .arch div{grid-template-columns:104px minmax(0,1fr)}
+ .gh,.gr{grid-template-columns:minmax(0,1fr);row-gap:6px}.gh>span:first-child{display:none}
+ .ms,.nx ol{grid-template-columns:minmax(0,1fr)}
+ .ct{grid-template-columns:minmax(0,1fr)}
+ .ct dl{grid-template-columns:100px minmax(0,1fr)}
+}
+@media(max-width:430px){.mb{font-size:0;gap:0;width:44px;padding:0;justify-content:center}}
+.srx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.art .trl{left:-3.1%;top:33.8%;width:101.3%;aspect-ratio:915/430;pointer-events:none}
+.trl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trl .tp{fill:none;stroke:#f1eee8;stroke-width:1.8;filter:drop-shadow(0 0 1.5px rgba(6,17,44,.9));stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--L,1400);stroke-dashoffset:var(--L,1400);vector-effect:non-scaling-stroke;transition:stroke-dashoffset .5s ease-in}
+.trl .tm{position:absolute;width:0;height:0}
+.trl .tm::before{content:"";position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#f1eee8;border:1.5px solid #1249a6;box-sizing:border-box;transform:scale(0);transition:transform .25s}
+.trl .fl{position:absolute;left:0;bottom:2px;width:1.5px;height:20px;background:#f1eee8;box-shadow:0 0 0 .5px rgba(6,17,44,.6);transform:scaleY(0);transform-origin:bottom;transition:transform .25s}
+.trl .fl::after{content:"";position:absolute;left:1.5px;top:0;width:11px;height:8px;background:#1249a6;clip-path:polygon(0 0,100% 50%,0 100%);transform:scaleX(0);transform-origin:left;transition:transform .25s .1s}
+.trl .go .fl{height:26px}.trl .go .fl::after{width:14px;height:10px;background:#2f6bff}
+.trl .tl{position:absolute;right:6px;bottom:28px;display:block;white-space:nowrap;padding:5px 8px 6px;background:rgba(241,238,232,.94);border:1px solid rgba(16,27,48,.14);color:#101b30;font:500 11px/1.25 var(--sans,inherit);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;box-shadow:0 6px 18px -10px rgba(16,27,48,.35)}
+.trl .tl em{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1249a6;margin-bottom:1px}
+.trl .go .tl{right:auto;left:16px;bottom:-4px;background:#101b30;color:#f1eee8;border-color:#101b30}.trl .go .tl em{color:#8fb0ff}
+.trl .tm:nth-child(2) .tl{right:auto;left:-10px}
+.art.on .trl .tp{stroke-dashoffset:0;transition:stroke-dashoffset 2.6s cubic-bezier(.45,.05,.4,1)}
+.art.on .trl .tm::before{transform:scale(1);transition-delay:var(--d)}
+.art.on .trl .fl{transform:scaleY(1);transition-delay:var(--d)}
+.art.on .trl .fl::after{transform:scaleX(1);transition-delay:calc(var(--d) + .15s)}
+.art.on .trl .tl{opacity:1;transform:none;transition-delay:calc(var(--d) + .2s)}
+@media(prefers-reduced-motion:reduce){.trl *,.trl *::before,.trl *::after{transition-duration:0s!important;transition-delay:0s!important}}
+@media(max-width:700px){.trl .tl{font-size:0;padding:3px 5px;bottom:24px}.trl .tl em{font-size:9px;margin:0}.trl .fl{height:16px}.trl .go .fl{height:20px}.trl .go .tl{bottom:28px}}
+.trl .tp2{fill:none;stroke:#101b30;stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.2px rgba(241,238,232,.95));opacity:0;transition:opacity .3s}.art.on .trl .tp2{opacity:.95;transition:opacity .6s 2.7s}
+@media(max-width:700px){.kpi b{font-size:16.5px;hyphens:manual}.kpi .kn0{margin-bottom:10px}.kpi span{white-space:normal;overflow:visible}.kpi>div{min-width:0}.kpi p{min-width:0}}
+.stack{grid-template-columns:minmax(0,1fr)!important}.stack .chart{margin-left:calc(-1 * var(--gut))}.stack .chart .tk{left:var(--gut)}@media(min-width:761px){.stack .chart .knav{left:calc(var(--gut) - 8px)}}.kpi>div{align-items:flex-start}
+.kpi b{min-height:2.3em;display:flex;align-items:flex-end}.kpi>div>p{width:100%}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 100 100"><path d="M50 0C50.35 44 52.5 49.65 100 50C52.5 50.35 50.35 52.5 50 100C49.65 52.5 47.5 50.35 0 50C47.5 49.65 49.65 47.5 50 0Z" fill="currentColor"/></symbol></defs></svg>
+<a class="skip" href="#projetos">Pular para os projetos</a>
+<header class="bar" id="bar">
+ <div class="in">
+  <a class="brand" href="#overview"><svg class="star" aria-hidden="true"><use href="#star"/></svg>Roberto Barboza</a>
+  <span class="rule" aria-hidden="true"></span>
+  <nav aria-label="Principal">
+   <ul class="nav" id="nav">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#contato">Contato</a></li>
+   </ul>
+   <button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+  </nav>
+  <div class="lg" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true" lang="pt-BR">PT</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></div>
+  <button class="ico tt" id="tt" type="button" aria-label="Alternar tema claro e escuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="overview" aria-labelledby="nm">
+ <div class="in">
+  <div class="hgrid">
+   <div class="copy">
+    <p class="ey">Dados &amp; Engenharia de Sistemas</p>
+    <h1 class="nm" id="nm"><span><b class="a">Roberto</b></span><span><b class="b">Barboza</b></span></h1>
+    <p class="lede">Associate Dados Pleno no COP, com três anos de atuação em dados aplicados à operação logística. Formado em Logística e Tecnologia, desenvolvo sistemas de monitoramento, planejamento de capacidade e gestão operacional, do dado à interface.</p>
+    <a class="go" href="#projetos"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i>Conheça meus projetos</a>
+   </div>
+<ol class="srx" aria-label="Trajetória"><li>dez 2022: Assistente de Operações</li><li>mai 2024: Analista de Logística</li><li>jul 2025: Associate Operations Jr</li><li>jul 2026: Associate Dados Pleno</li><li>2027: Próximo capítulo</li></ol>
+   <div class="art" id="art" aria-hidden="true">
+    <div class="ring" data-p="10"></div>
+    <div class="blk" data-p="-6"></div>
+    <div class="cir" data-p="-6"></div>
+    <div class="cir2" data-p="-6"></div>
+    <img class="mtn" src="mtn.webp" alt="" width="915" height="430" data-p="-4">
+    <div class="trl" data-p="-4"><svg viewBox="0 0 915 430" preserveAspectRatio="none"><path class="tp" d="M48,425 L54,420 L60,415 L66,411 L72,406 L78,401 L84,396 L90,391 L96,387 L102,383 L108,379 L114,375 L120,371 L126,367 L132,363 L138,359 L144,355 L150,351 L156,347 L162,342 L168,337 L174,332 L180,327 L186,323 L192,318 L198,313 L204,309 L210,305 L216,301 L222,298 L228,294 L234,290 L240,286 L246,282 L252,279 L258,275 L264,272 L270,270 L276,269 L282,267 L288,265 L294,263 L300,262 L306,263 L312,265 L318,267 L324,269 L330,270 L336,272 L342,272 L348,269 L354,266 L360,262 L366,259 L372,256 L378,253 L384,248 L390,243 L396,237 L402,232 L408,227 L414,222 L420,216 L426,203 L432,190 L438,177 L444,164 L450,150 L456,137 L462,123 L468,110 L474,100 L480,92 L486,84 L492,76 L498,68 L504,61 L510,54 L512,52"/><path class="tp2" d="M512,52 L516,47 L520,42 L524,38 L528,33 L532,30 L534,21"/></svg><span class="tm" style="left:6.56%;top:96.51%" data-i="0"><i class="fl"></i><b class="tl"><em>dez 2022</em>Assistente de Operações</b></span><span class="tm" style="left:32.79%;top:60.93%" data-i="2"><i class="fl"></i><b class="tl"><em>mai 2024</em>Analista de Logística</b></span><span class="tm" style="left:45.90%;top:50.23%" data-i="3"><i class="fl"></i><b class="tl"><em>jul 2025</em>Associate Operations Jr</b></span><span class="tm" style="left:50.49%;top:28.60%" data-i="4"><i class="fl"></i><b class="tl"><em>jul 2026</em>Associate Dados Pleno</b></span><span class="tm go" style="left:55.96%;top:12.09%" data-i="5"><i class="fl"></i><b class="tl"><em>2027</em>Próximo capítulo</b></span></div>
+    <svg class="st" data-p="18" viewBox="0 0 100 100"><use href="#star"/></svg>
+    <a class="scr" href="#projetos" tabindex="-1"><span>role para explorar</span><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+   </div>
+  </div>
+  <div class="kpi" role="list" aria-label="Competências">
+   <div role="listitem"><p><i class="kn0">01</i><b>Engenharia de dados</b><span>SQL · Python · PostgreSQL</span></p></div>
+   <div role="listitem"><p><i class="kn0">02</i><b>Desenvolvimento de sistemas</b><span>React · Node.js · Docker</span></p></div>
+   <div role="listitem"><p><i class="kn0">03</i><b>BI e indicadores</b><span>Power BI · KPIs operacionais</span></p></div>
+   <div role="listitem"><p><i class="kn0">04</i><b>Melhoria contínua</b><span>Lean Six Sigma Yellow Belt</span></p></div>
+  </div>
+  <div class="stack rv">
+   <div class="chart" id="chart" role="region" aria-roledescription="carrossel" aria-label="Indicadores da operação em tendência"><div class="tk" id="tk"><span class="cap">Tendência · jan → nov 2026</span><p class="kn" id="kn"></p><p class="kd"><b id="kv"></b><span id="ks"></span></p></div><svg aria-hidden="true"></svg><div class="knav"><button class="ka bk" id="kprev" type="button" aria-label="Indicador anterior"></button><div class="kdots" id="kdots"></div><button class="ka fw" id="knext" type="button" aria-label="Próximo indicador"></button></div><div class="ktip" id="ktip" aria-hidden="true"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="projetos" aria-labelledby="h-proj">
+ <div class="in">
+  <div class="sh rv"><h2 id="h-proj" data-en="Selected <em>projects</em>">Projetos <em>selecionados</em></h2></div>
+  <div class="pl" id="pl"></div>
+ </div>
+</section>
+
+<section class="band tl" id="timeline" aria-labelledby="h-tl">
+ <div class="in">
+  <div class="sh rv"><h2 id="h-tl">Timeline</h2><p>De julho a dezembro de 2026, do primeiro commit do Jarvis ao início do Gênesis. Antes disso, de setembro a dezembro de 2025, veio a contribuição no Spot Driver.</p></div>
+  <div class="gantt" id="gantt"></div>
+  <div class="ms" id="ms"></div>
+ </div>
+</section>
+
+<section class="band" id="contato" aria-labelledby="h-ct">
+ <div class="in">
+  <div class="sh rv"><h2 id="h-ct">Vamos <em>conversar?</em></h2><p>Perfil e canais de contato.</p></div>
+  <div class="ct">
+   <div class="who"><figure class="pt" id="pt"><img src="img/retrato.webp" width="720" height="720" alt="Retrato de Roberto Barboza" decoding="async"><svg class="pst" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg></figure><p class="q">Problemas reais.<span>Soluções com tecnologia.</span></p></div>
+   <div class="dls">
+    <div><span class="lab">Perfil</span><dl id="pf"></dl></div>
+    <div><span class="lab">Canais</span><dl id="cn"></dl></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="in m"><span>Roberto Barboza</span><span>Dados, sistemas e interfaces</span><span>Prévia · dezembro de 2026</span></div></footer>
+<div class="lbx" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button type="button" class="lp" aria-label="Imagem anterior">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button type="button" class="ln" aria-label="Próxima imagem">›</button><button type="button" class="lx" aria-label="Fechar">×</button></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const STG=['Interface','Application','Database','Processing','Intelligence'];
+const ND='Sem dado público';
+/* d: [mês início, mês fim] em 2026; im: telas geradas com dados fictícios (img/) */
+const P=[
+ {n:'Jarvis',rs:'Do MVP à ferramenta oficial aprovada pela companhia, com cerca de 25 seções em uso na operação.',im:['jarvis-1', 'jarvis-2'],s:'Plataforma operacional do COP: recebimento, expedição, esteiras, backlog e planejamento em um só lugar.',d:[7,12],mo:'bars',
+  rl:'Idealizador e desenvolvedor principal. Autor de cerca de 60% dos commits da versão oficial; conduzi a passagem do MVP para a plataforma própria e a evolução dos módulos com o time.',
+  ph:[['Fase 1 · Pulso, o MVP','jul–ago 2026','Portal publicado em julho, lendo planilhas por conta de serviço, com coletores em Python que extraem fila de docas, docas e expedição a cada ciclo.'],['Fase 2 · Jarvis oficial','set–dez 2026','Servidor próprio em Node.js com PostgreSQL e histórico, verificação de login em duas etapas e cerca de 25 seções. Aprovado como ferramenta oficial.']],
+  k:['HTML/CSS/JS','Node.js','Express','PostgreSQL','Python','Google Sheets API'],
+  pb:'Os indicadores de cada etapa da operação ficavam em planilhas separadas. Cada área consultava a sua, sem uma visão única do turno e sem histórico confiável para comparar dias e semanas.',
+  so:'Uma plataforma com uma seção por etapa da operação, de recebimento e expedição a esteiras, backlog, planejamento de mão de obra e scorecard, construída sobre um motor de painéis reutilizável. Os dados chegam por coletores automáticos e sincronizações agendadas, ficam guardados em banco relacional e podem ser exibidos em modo TV na operação.',
+  a:['Cerca de 25 seções e modo de exibição em TV','Node.js/Express, 33 endpoints, login em duas etapas','PostgreSQL com histórico','Coletores em Python e sincronizações agendadas','Árvore de KPIs, forecast e insights no navegador'],
+  ch:['Julho: Pulso publicado como MVP','Julho: motor de painéis reutilizável','Setembro: servidor próprio e PostgreSQL','Setembro: login em duas etapas','Novembro: Score Card com sincronização diária']},
+ {n:'Sentinela CCO',rs:'Reuniu o monitoramento de ocorrências e as ações corretivas numa central única de acesso aos sistemas da área.',im:['sentinela-1', 'sentinela-2', 'sentinela-3'],s:'Monitor de não conformidades e ocorrências, com registro e acompanhamento das ações corretivas.',d:[8,10],mo:'gate',
+  rl:'Desenvolvedor. Também construí a central de acesso que reúne os sistemas da área.',
+  k:['HTML/CSS/JS','Funções serverless','Google Sheets API','Google Slides API'],
+  pb:'Não conformidades e ocorrências eram registradas sem um ponto central para acompanhar as ações, o que dificultava cobrar prazos e responsáveis.',
+  so:'Monitor centralizado com registro de ações por caso e geração automática de apresentações, dentro de uma central de acesso única para os sistemas da área.',
+  a:['Painel de monitoramento','Funções serverless compartilhadas','Registros em planilhas','Registro e acompanhamento de ações','Apresentações geradas automaticamente'],
+  ch:['Central de acesso que reúne os sistemas']},
+ {n:'Spot Driver',tbd:1,d:[9,12],y:2025,s:'Contribuição de setembro a dezembro de 2025. Descrição em preparação.',k:[],a:['','','','',''],ch:[]},
+ {n:'HSE',rs:'Cada desvio registrado gera alerta automático por e-mail e alimenta o scorecard de segurança no Jarvis.',im:['hse-1', 'hse-2', 'hse-3'],s:'Observar para Proteger: registro digital de desvios de segurança, com fluxo de aprovação e alerta por e-mail.',d:[9,11],mo:'form',
+  rl:'Desenvolvedor.',
+  k:['HTML/CSS/JS','Google Sheets API','E-mail'],
+  pb:'Cada desvio de segurança observado precisava ser registrado, receber uma ação corretiva e chegar rapidamente a quem deve agir.',
+  so:'Formulário digital de observação com fluxo de aprovação e alerta automático por e-mail a cada registro. Os registros alimentam o scorecard de segurança no Jarvis.',
+  a:['Formulário de observação','Fluxo de aprovação','Registros em planilhas','Alerta automático por e-mail','Indicadores no scorecard do Jarvis'],ch:[]},
+ {n:'Nexus: Auto Desk',rs:'Planta replicada em 3D a partir dos DWGs, com simulação do maquinário, em dez dias de desenvolvimento.',im:['nexus-1','nexus-2','nexus-3'],s:'Digital Twin da operação: replica a planta a partir dos desenhos DWG e simula maquinário e fluxo em 3D.',d:[10,10],mo:'dock',
+  rl:'Desenvolvedor.',
+  k:['JavaScript','three.js','WebGPU','Path tracing','Blender/Cycles','Playwright'],
+  pb:'Avaliar mudanças de layout e de fluxo exigia testar na própria operação, sem uma réplica fiel da planta e do maquinário para simular antes.',
+  so:'Digital Twin no navegador que reproduz a planta a partir dos desenhos técnicos (DWG) e simula a operação sobre ela: maquinário em movimento, fluxo de pacotes e sacas, postos de indução e operadores, com premissas editáveis e modo de imagem realista.',
+  a:['Cena 3D no navegador, com modo foto','Simulação de operações e maquinário','Planta replicada dos desenhos técnicos (DWG)','Render realista por path tracing',''],
+  ch:['Twin de uma esteira','Planta com três esteiras','Planta unificada com o maquinário de triagem','Visão 3D da esteira integrada ao Jarvis']},
+ {n:'Sistema de Absenteísmo',rs:'Absenteísmo da operação caiu 44,1% entre janeiro e novembro de 2026, no período de uso do sistema.',im:['abs-1', 'abs-2'],s:'Gestão de presença da operação: registro diário por líder, atestados, planejamento de escala e relatórios.',re:'O absenteísmo da operação caiu de 5,72% em janeiro para 3,2% em novembro de 2026 (−44,1%), no período de uso do sistema.',d:[2,11],mo:'gate',
+  rl:'Project manager e mentor. Conduzi o escopo, as prioridades e as entregas do projeto e acompanhei o time de desenvolvimento como mentor, do levantamento do problema à entrada em produção.',
+  k:['Next.js','React','Tailwind CSS','Recharts','Node.js','Express','PostgreSQL','Python','Docker'],
+  pb:'Presença controlada em planilhas dispersas, sem padrão de registro, sem visão em tempo real do absenteísmo e sem histórico de alterações.',
+  so:'Sistema web para registrar a presença diária por líder, anexar atestados e suspensões, planejar a escala com detecção de conflitos e gerar relatórios com exportação. Tem perfis de acesso por função, auditoria de alterações e aparece no menu do Jarvis desde 31 de julho de 2026.',
+  a:['Next.js 14 e React, com Tailwind e gráficos em Recharts','API REST em Node.js/Express, login JWT e perfis de acesso','PostgreSQL com migrações em SQL, sem ORM','Sincronização diária do cadastro com planilhas (Python) e importação em massa por Excel','Painéis de risco de falta, perda de capacidade e conflitos de escala'],
+  ch:['Registro diário de presença, atestados e suspensões','Histórico de alterações de presença com autor','Planejamento: conflitos de escala e premissas de labor por turno','Sincronização diária migrada para um pipeline no Airflow']},
+ {n:'Gênesis',rs:'Arquitetura e cronograma definidos; V1 prevista para janeiro de 2027.',im:['genesis-1', 'genesis-2'],fut:1,pd:'dez 2026 <br>– jun 2027',s:'Em desenvolvimento, previsto para 2027. Plataforma própria de planejamento estratégico e inteligência operacional, preparada para vários sites.',mo:'bars',
+  rl:'Idealizador e responsável pelo produto: defino a arquitetura e valido e aprovo cada etapa.',
+  k:['HTML/CSS/JS','PostgreSQL','Railway'],
+  pb:'O planejamento da operação depende de dados, premissas, forecast e memória de cálculo espalhados em planilhas, sem versão oficial, sem trilha de aprovação e difícil de replicar em outros sites.',
+  so:'Software próprio que reúne dados, premissas com vigência e aprovação, forecast oficial, memória de cálculo diária em sete passos, recálculo intraday de hora em hora e painéis de KPIs.',
+  a:['Cadastros, premissas, plano diário e painel intraday','API com escritas controladas, perfis e aprovações','PostgreSQL com 7 schemas e migrations','Ingestão horária e recálculo intraday','Forecast baseline, depois ETS e modelos de ML'],
+  ch:['Dez 2026: documento de arquitetura e cronograma','Jan 2027: backend e V1 no ar','Fev 2027: operação de teste em paralelo','Mar–jun 2027: KPIs, alertas, forecast com ML e expansão']}
+];
+/* gantt: início e fim em fração do mês, jul = 0 */
+const G0=[['Jarvis · Pulso (MVP)',.27,1.99],['Jarvis oficial',2.33,5.35],['Sentinela CCO',1.63,3.97],['HSE',2.93,4.8],['Spot Driver',null,null,'set–dez de 2025, antes desta janela'],['Nexus: Auto Desk',3.07,3.42],['Sistema de Absenteísmo',0,4.57],['Gênesis (2027)',5.23,6,null,'f']];const G=G0;
+const MS=[
+ ['Julho',[['09 jul','Primeira versão do Pulso, o MVP do Jarvis'],['13 jul','Pulso publicado, primeira versão estável'],['24 jul','Integração com planilhas passa a usar conta de serviço'],['28 jul','Motor de painéis reutilizável'],['31 jul','Sistema de Absenteísmo entra no menu do Jarvis']]],
+ ['Agosto e setembro',[['20 ago','Início do Sentinela CCO'],['11 set','Jarvis oficial: servidor próprio e PostgreSQL com histórico'],['14 set','Login com segundo fator'],['29 set','Início do HSE']]],
+ ['Outubro a dezembro',[['03 out','Início do Nexus: Digital Twin da esteira'],['13 out','Nexus: planta unificada com o maquinário'],['03 nov','HSE com alerta automático por e-mail'],['10 nov','Score Card no Jarvis, com sincronização diária'],['10 dez','Gênesis: documento de arquitetura e cronograma para 2027']]]
+];
+const NX=[['Agora','Imagens dos projetos','Telas geradas a partir do código, com dados fictícios, revisadas antes de entrar.'],['2027','Gênesis','Backend e V1 em janeiro, operação de teste em fevereiro e expansão até junho de 2027.'],['Depois','Spot Driver','Descrição, arquitetura, tecnologias e imagens do Spot Driver.']];
+const PF=[['Cargo','Associate Dados Pleno'],['Formação','Logística e Tecnologia'],['Experiência','Três anos de atuação profissional na área de dados do COP.'],['Idiomas','Inglês avançado (C1)']];
+const CN=[['SeaTalk','roberto.barboza@shopee.com'],['E-mail','<a href="mailto:robertobarboza1999@gmail.com">robertobarboza1999@gmail.com</a>'],['LinkedIn','<a href="https://www.linkedin.com/in/robertobarboza-dados" target="_blank" rel="noopener noreferrer">linkedin.com/in/robertobarboza-dados</a>'],['GitHub','<a href="https://github.com/robertobarboza" target="_blank" rel="noopener noreferrer">github.com/robertobarboza</a>']];
+
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+const viz=(mo,seed)=>{const w=160,h=70,r=rnd(seed*131+7),N='#9aa2af';let g='';
+ if(mo==='bars')for(let i=0;i<20;i++){const v=6+r()*(h-14);g+=`<rect x="${4+i*7.8}" y="${h-v}" width="3" height="${v.toFixed(1)}" fill="${N}"/>`}
+ else if(mo==='wave')for(let j=0;j<5;j++){let d='';for(let x=0;x<=w;x+=5)d+=`${x?'L':'M'}${x} ${(14+j*10+Math.sin(x/14+j)*6*r()).toFixed(1)}`;g+=`<path d="${d}" fill="none" stroke="${N}" stroke-width=".8"/>`}
+ else if(mo==='dock')for(let i=0;i<13;i++)for(let j=0;j<4;j++){const f=r();g+=`<rect x="${4+i*12}" y="${4+j*17}" width="8" height="11" fill="${f>.6?N:'none'}" stroke="${N}" stroke-width=".6"/>`}
+ else if(mo==='gate'){g+=`<line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="${N}" stroke-dasharray="2 3"/>`;for(let i=0;i<9;i++)g+=`<circle cx="${10+i*17.5}" cy="${(h/2+(r()-.5)*40).toFixed(1)}" r="${(2+r()*4).toFixed(1)}" fill="none" stroke="${N}"/>`}
+ else for(let i=0;i<6;i++)g+=`<line x1="8" x2="${(40+r()*100).toFixed(1)}" y1="${8+i*11}" y2="${8+i*11}" stroke="${N}" stroke-width="1.2"/>`;
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`};
+const LAY=[{x:'-9%',y:'7%',r:'-5deg',hx:'-24%',hy:'12%',hr:'-11deg',d:.4},{x:'8%',y:'-5%',r:'4deg',hx:'22%',hy:'-12%',hr:'8deg',d:.7},{x:'0%',y:'0%',r:'-1deg',hx:'2%',hy:'-2%',hr:'-2deg',d:1}];
+const sv=l=>`--x:${l.x};--y:${l.y};--r:${l.r};--hx:${l.hx};--hy:${l.hy};--hr:${l.hr};--d:${l.d}`;
+const stk=(p,i)=>`<div class="stk" role="group" aria-roledescription="carrossel" aria-label="Imagens de ${p.n}"><div class="cs" aria-hidden="true">${LAY.map((l,j)=>`<div class="c" data-s="${j}" style="${sv(l)}">${p.im?`<img src="img/${p.im[(2-j)%p.im.length]}-t.webp" alt="" loading="lazy" decoding="async">`:p.tbd?'':viz(p.mo,i*3+j+1)}${p.im?'':`<span>${p.tbd?'Contexto em breve':'Captura aprovada em breve'}</span>`}<i>${pad(3-j)}/03</i></div>`).join('')}</div><button class="sa bk" type="button" aria-label="Imagem anterior de ${p.n}"></button><button class="sa fw" type="button" aria-label="Próxima imagem de ${p.n}"></button><span class="vh" aria-live="polite"></span></div>`;
+/* carrossel: gira a pilha; o cartão de cima vai para o fundo */
+const rot=(st,dir)=>{const cs=[...st.querySelectorAll('.c')];cs.forEach(c=>{const s=(+c.dataset.s+(dir>0?1:2))%3;c.dataset.s=s;c.setAttribute('style',sv(LAY[s]))});const t=cs.find(c=>c.dataset.s==='2');st.querySelector('.vh').textContent='Imagem '+t.querySelector('i').textContent.replace('/',' de ')};
+let swT=0,swX=null,swS=null;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sa');if(b){e.preventDefault();e.stopPropagation();rot(b.closest('.stk'),b.classList.contains('fw')?1:-1);return}if(Date.now()-swT<450&&e.target.closest&&e.target.closest('.pj summary'))e.preventDefault()},true);
+document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const st=e.target.closest&&e.target.closest('.stk');if(!st)return;e.preventDefault();rot(st,e.key==='ArrowRight'?1:-1)});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const st=e.target.closest&&e.target.closest('.stk');swS=st;swX=st?e.clientX:null});
+document.addEventListener('pointerup',e=>{if(swS&&swX!==null){const dx=e.clientX-swX;if(Math.abs(dx)>35){rot(swS,dx<0?1:-1);swT=Date.now()}}swS=null;swX=null});
+const per=p=>p.pd?p.pd:!p.d?'—':(p.d[0]===p.d[1]?MO[p.d[0]-1]:MO[p.d[0]-1]+'–'+MO[p.d[1]-1])+' <br>'+(p.y||2026);
+const body=p=>p.tbd?`<div class="l blk"><span class="lab m">Situação</span><p>${p.d?'Contribuição de setembro a dezembro de 2025. ':''}Descrição, arquitetura, tecnologias e imagens entram quando o contexto chegar.</p></div>`:
+ `${p.im?`<div class="gal"><div class="gstrip">${p.im.map((m,k)=>`<button type="button" class="gth" data-g="${p.im.join(',')}" data-k="${k}" data-n="${p.n}" aria-label="Ampliar tela ${k+1} de ${p.im.length} de ${p.n}"><img src="img/${m}-t.webp" alt="" loading="lazy" decoding="async"></button>`).join('')}</div><p class="gnote m">Telas geradas a partir do código, com dados fictícios.</p></div>`:''}<div class="l">${p.rl?`<div class="blk"><span class="lab m">Papel</span><p>${p.rl}</p></div>`:''}${p.ph?`<div class="blk"><span class="lab m">Fases</span><ul class="ph">${p.ph.map(f=>`<li><b>${f[0]}</b> <em>${f[1]}</em><br>${f[2]}</li>`).join('')}</ul></div>`:''}<div class="blk"><span class="lab m">Problema</span><p>${p.pb}</p></div><div class="blk"><span class="lab m">Solução</span><p>${p.so}</p></div>${p.ch.length?`<div class="blk"><span class="lab m">Capítulos</span><ul>${p.ch.map(c=>`<li>${c}</li>`).join('')}</ul></div>`:''}<div class="blk"><span class="lab m">Resultados</span><p class="res">${p.fut?'Em desenvolvimento.':p.re||ND}</p></div></div>
+ <div class="r"><div class="blk"><span class="lab m">Arquitetura</span><div class="arch">${STG.map((s,j)=>p.a[j]?`<div><b>${s}</b><span>${p.a[j]}</span></div>`:`<div class="x"><b>${s}</b><span><em>${ND}</em></span></div>`).join('')}</div></div><div class="blk"><span class="lab m">Tecnologias</span><div class="tags">${p.k.length?p.k.map(t=>`<span>${t}</span>`).join(''):`<p class="res">${ND}</p>`}</div></div></div>`;
+const PID=['jarvis','sentinela-cco','spot-driver','hse','nexus','absenteismo','genesis'];
+$('pl').innerHTML=P.map((p,i)=>`<details class="pj${p.tbd?' tbd':''}${p.fut?' fut':''}" id="${PID[i]}"><summary><span class="no m">${pad(i+1)}</span><div><h3>${p.n}</h3><p class="sub">${p.s}</p>${p.rs?`<p class="rl">${p.rs}</p>`:''}</div>${stk(p,i)}<span class="pr m">${per(p)}</span><span class="tg" aria-hidden="true"></span></summary><div class="body"><div class="lk"><button type="button" class="cl m" data-id="${PID[i]}" aria-label="Copiar link de ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Copiar link</span></button><code class="lu m" hidden></code></div>${body(p)}</div></details>`).join('');
+
+{const BASE=location.origin+location.pathname+'#';
+const openH=(smooth)=>{const h=decodeURIComponent(location.hash.slice(1));if(!PID.includes(h))return;const d=document.getElementById(h);if(!d)return;d.open=true;requestAnimationFrame(()=>setTimeout(()=>d.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'}),60))};
+let lastH=location.hash;window.addEventListener('hashchange',()=>{lastH=location.hash;openH(true)});window.addEventListener('popstate',()=>{if(location.hash!==lastH){lastH=location.hash;openH(true)}});
+if(document.readyState==='complete')openH(false);else window.addEventListener('load',()=>openH(false));
+document.querySelectorAll('details.pj').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&location.hash!=='#'+d.id){try{history.replaceState(null,'','#'+d.id);lastH=location.hash}catch(e){}}}));
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('.cl');if(!b)return;const u=BASE+b.dataset.id,s=b.querySelector('span'),c=b.parentNode.querySelector('.lu');let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(err){}
+ c.textContent=u;c.hidden=false;s.textContent=ok?'Link copiado':'Copie o link ao lado';b.classList.add('ok');
+ if(!ok){const r=document.createRange();r.selectNodeContents(c);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
+ clearTimeout(b._t);b._t=setTimeout(()=>{s.textContent='Copiar link';b.classList.remove('ok')},2400)});}
+
+/* pilha segue o mouse */
+const sm=(st,x,y)=>{st.style.setProperty('--mx',x+'px');st.style.setProperty('--my',y+'px')};
+document.addEventListener('pointermove',e=>{if(rm||e.pointerType!=='mouse')return;const s=e.target.closest&&e.target.closest('.pj summary');if(!s)return;const st=s.querySelector('.stk'),r=st.getBoundingClientRect();if(!r.width)return;sm(st,((e.clientX-r.left)/r.width-.5)*20,((e.clientY-r.top)/r.height-.5)*20)});
+document.addEventListener('pointerout',e=>{const s=e.target.closest&&e.target.closest('.pj summary');if(s&&!s.contains(e.relatedTarget))sm(s.querySelector('.stk'),0,0)});
+
+/* timeline */
+const M6=['jul','ago','set','out','nov','dez'];
+$('gantt').innerHTML=`<div class="gh m"><span>Projeto</span><div class="months">${M6.map(m=>`<span>${m}</span>`).join('')}<em>hoje</em></div></div>`+
+ G.map(g=>`<div class="gr"><span>${g[0]}</span><div class="track">${g[1]===null?`<em style="left:8px">${g[3]||ND}</em>`:`<i${g[4]?` class="${g[4]}"`:''} style="left:${(g[1]/6*100).toFixed(2)}%;width:${((g[2]-g[1])/6*100).toFixed(2)}%"></i>`}<span class="now" style="left:89.2%"></span></div></div>`).join('');
+$('ms').innerHTML=MS.map(c=>`<div><h3>${c[0]}</h3><ol>${c[1].map(e=>`<li><b>${e[0]}</b><span>${e[1]}</span></li>`).join('')}</ol></div>`).join('');
+const dl=a=>a.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+$('pf').innerHTML=dl(PF);$('cn').innerHTML=dl(CN);
+
+
+/* tema: sempre abre claro; o botão alterna só durante a visita */
+const root=document.documentElement,tt=$('tt');
+root.dataset.theme='light';
+tt.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'});
+
+/* painel: indicadores da operação em tendência, um por vez, com valores mensais reais */
+const MS3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov'];
+const K=[
+ {n:'Produtividade de empacotamento',up:1,d:'+30,8%',m:'+2,4%',f:0,u:'',v:[614,577,594,612,696,702,714,751,768,784,803]},
+ {n:'Lead time: recebido → empacotado',up:0,d:'−25,3%',m:'−4,8%',f:1,u:'',v:[6.59,6.47,6.33,6.44,5.90,6.26,5.09,4.89,4.39,5.17,4.92]},
+ {n:'Lead time: first mile → empacotado',up:0,d:'−25,3%',m:'+0,1%',f:1,u:'',v:[8.98,8.99,8.60,8.49,7.68,8.15,6.79,6.21,5.62,6.70,6.71]},
+ {n:'Absenteísmo',up:0,d:'−44,1%',m:'−52,9%',f:1,u:'%',v:[5.72,6.72,7.04,6.03,6.63,5.48,5.45,5.23,5.88,6.8,3.2]}];
+const fmt=(x,k)=>x.toLocaleString('pt-BR',{minimumFractionDigits:k.f,maximumFractionDigits:k.f})+k.u;
+const ch=$('chart'),cs=ch.querySelector('svg'),tk=$('tk'),kd=$('kdots'),tip=$('ktip');let ki=0,khold=false,kvis=true,KP=[];
+kd.innerHTML=K.map(k=>`<button type="button" aria-label="Mostrar ${k.n}"></button>`).join('');
+const kb=[...kd.children];
+const kdraw=(anim)=>{const W=ch.clientWidth,H=ch.clientHeight,sm=W<560,k=K[ki],v=k.v,mn=Math.min(...v),mx=Math.max(...v);
+ const x0=sm?W*.07:W*.45,x1=W*.94,y0=sm?H*.6:H*.3,y1=sm?H*.86:H*.8;
+ const P=v.map((y,i)=>[x0+(x1-x0)*i/(v.length-1),y1-(y1-y0)*(y-mn)/(mx-mn||1)]);KP=P;
+ let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,e]=P[i],m=(a+c)/2;d+=`C${m.toFixed(1)} ${b.toFixed(1)},${m.toFixed(1)} ${e.toFixed(1)},${c.toFixed(1)} ${e.toFixed(1)}`}
+ let g='';P.forEach(p=>{g+=`<line x1="${p[0].toFixed(1)}" x2="${p[0].toFixed(1)}" y1="${y0-26}" y2="${y1+6}" stroke="rgba(241,238,232,.06)"/>`});
+ const show=i=>!sm||i===0||i===v.length-1||v[i]===mn||v[i]===mx;
+ const lab=P.map((p,i)=>show(i)?`<text class="vl${i===v.length-1?' last':''}" x="${p[0].toFixed(1)}" y="${(p[1]-11).toFixed(1)}" text-anchor="${i===0&&sm?'start':i===v.length-1?'end':'middle'}">${fmt(v[i],k)}</text>`:'').join('');
+ const mo=P.map((p,i)=>(!sm||i===0||i===v.length-1)?`<text x="${p[0].toFixed(1)}" y="${H-7}" fill="#8f99ad" font-size="10.5" text-anchor="${i===0&&sm?'start':i===v.length-1&&sm?'end':'middle'}">${MS3[i]}</text>`:'').join('');
+ const L=P[P.length-1];
+ cs.innerHTML=g+`<path d="${d}L${x1} ${H}L${x0} ${H}Z" fill="rgba(18,73,166,.25)"/><path class="ln" d="${d}" fill="none" stroke="#3d7bff" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${anim&&!rm?1:0}"/>`+P.slice(0,-1).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#3d7bff"/>`).join('')+`<circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="5" fill="#fff" stroke="#101b30" stroke-width="2"/>`+lab+mo;
+ if(anim&&!rm){const ln=cs.querySelector('.ln');ln.getBoundingClientRect();requestAnimationFrame(()=>ln.setAttribute('stroke-dashoffset','0'))}};
+const kset=(i,anim)=>{ki=(i+K.length)%K.length;const k=K[ki];tip.classList.remove('on');
+ const put=()=>{$('kn').textContent=k.n;$('kv').textContent=k.d;$('ks').textContent=`${k.up?'maior é melhor':'menor é melhor'} · nov × out ${k.m}`;kb.forEach((b,j)=>j===ki?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));kdraw(anim);tk.classList.remove('out')};
+ if(anim&&!rm){tk.classList.add('out');setTimeout(put,300)}else put()};
+kb.forEach((b,i)=>b.addEventListener('click',()=>kset(i,true)));
+$('kprev').addEventListener('click',()=>kset(ki-1,true));$('knext').addEventListener('click',()=>kset(ki+1,true));
+ch.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();kset(ki+(e.key==='ArrowRight'?1:-1),true)}});
+ch.addEventListener('pointermove',e=>{const r=ch.getBoundingClientRect(),x=e.clientX-r.left;if(!KP.length||x<KP[0][0]-20){tip.classList.remove('on');return}
+ let b=0;KP.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(KP[b][0]-x))b=i});const k=K[ki];
+ tip.textContent=`${MS3[b]}/26 · ${fmt(k.v[b],k)}`;tip.style.left=KP[b][0]+'px';tip.style.top=KP[b][1]+'px';tip.classList.add('on')});
+ch.addEventListener('pointerleave',()=>tip.classList.remove('on'));
+ch.addEventListener('pointerenter',()=>khold=true);ch.addEventListener('pointerleave',()=>khold=false);
+ch.addEventListener('focusin',()=>khold=true);ch.addEventListener('focusout',()=>khold=false);
+const kro=new ResizeObserver(()=>kdraw(false));kro.observe(ch);kset(0,false);
+const kio=new IntersectionObserver(es=>{kvis=es[0].isIntersecting});kio.observe(ch);
+if(!rm)setInterval(()=>{if(kvis&&!khold&&!document.hidden)kset(ki+1,true)},5200);
+
+/* colagem: parallax discreto no scroll e no ponteiro */
+const art=$('art'),lay=[...art.querySelectorAll('[data-p]')];let px=0,py=0,sy=0,praf=0;
+const pset=()=>{praf=0;lay.forEach(l=>{const k=+l.dataset.p;l.style.transform=`translate(${(px*k*.6).toFixed(1)}px,${(py*k*.6+sy*k*-.02).toFixed(1)}px)`})};
+const preq=()=>{if(!praf)praf=requestAnimationFrame(pset)};
+if(!rm){
+ addEventListener('scroll',()=>{sy=Math.min(scrollY,900);preq()},{passive:true});
+ art.parentElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=art.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;preq()});
+ art.parentElement.addEventListener('pointerleave',()=>{px=py=0;preq()});
+}
+
+
+/* trilha de carreira na montanha */
+(()=>{const a=$('art'),p=a.querySelector('.tp');if(!p)return;const L=p.getTotalLength();a.querySelector('.trl').style.setProperty('--L',L.toFixed(0));
+ const ms=[...a.querySelectorAll('.tm')],N=p.getPointAtLength.bind(p);
+ // atraso de cada marco = fração do caminho até ele
+ ms.forEach(m=>{const x=parseFloat(m.style.left)/100*915;let lo=0,hi=L;for(let k=0;k<22;k++){const mid=(lo+hi)/2;N(mid).x<x?lo=mid:hi=mid}m.style.setProperty('--d',(rm?0:2.6*Math.pow(lo/L,.9)).toFixed(2)+'s')});
+ const on=()=>a.classList.add('on'),off=()=>a.classList.remove('on');
+ if(rm){on();return}
+ const hov=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(hov){const z=a.parentElement;let t=0;z.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=a.getBoundingClientRect();const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(inside){clearTimeout(t);on()}else{clearTimeout(t);t=setTimeout(off,250)}});z.addEventListener('pointerleave',()=>{clearTimeout(t);t=setTimeout(off,250)})}
+ if(!hov){let done=false;const go=()=>{if(done)return;done=true;on()};
+  const vis=()=>{const r=a.getBoundingClientRect(),vh=innerHeight||document.documentElement.clientHeight;return r.top<vh*.85&&r.bottom>vh*.15};
+  const chk=()=>{if(!done&&vis())setTimeout(go,350)};
+  try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chk()}),{threshold:[0,.2,.4]});io.observe(a)}catch(e){}
+  addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);setTimeout(chk,900);setTimeout(chk,2500);
+  a.style.pointerEvents='auto';a.addEventListener('click',()=>{if(!done){go();return}off();setTimeout(on,450)});}
+})();
+/* entrada ao rolar */
+const g=$('gantt');g.classList.add('rv');
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rm?el.classList.add('on'):rio.observe(el));
+
+/* barra com fio ao rolar */
+const bar=$('bar');addEventListener('scroll',()=>bar.classList.toggle('sc',scrollY>8),{passive:true});
+
+/* menu móvel */
+const mb=$('mb'),nav=$('nav');
+const setMenu=o=>{mb.setAttribute('aria-expanded',o);nav.classList.toggle('open',o)};
+mb.addEventListener('click',()=>setMenu(mb.getAttribute('aria-expanded')!=='true'));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){setMenu(false);mb.focus()}});
+
+/* seção ativa */
+const links=[...nav.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>sio.observe(s));
+
+/* lightbox da galeria */
+(()=>{const lb=$('lb'),im=$('lbi'),cp=$('lbc');let g=[],k=0,n='',back=null;
+ const show=()=>{im.src='img/'+g[k]+'.webp';im.alt=n+': tela '+(k+1)+' de '+g.length+', com dados fictícios';cp.textContent=n+' · '+(k+1)+'/'+g.length};
+ const open=b=>{g=b.dataset.g.split(',');k=+b.dataset.k;n=b.dataset.n;back=b;show();lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.lx').focus()};
+ const close=()=>{lb.hidden=true;document.body.style.overflow='';back&&back.focus()};
+ const go=d=>{k=(k+d+g.length)%g.length;show()};
+ document.addEventListener('click',e=>{const b=e.target.closest('.gth');if(b){e.preventDefault();open(b)}});
+ lb.querySelector('.lp').onclick=()=>go(-1);lb.querySelector('.ln').onclick=()=>go(1);lb.querySelector('.lx').onclick=close;
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)});
+ let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null});
+})();
+
+/* ===== idioma: PT-BR (padrão) / EN ===== */
+(()=>{
+const D={
+'Pular para os projetos':'Skip to projects','Projetos':'Projects','Contato':'Contact','Principal':'Main',
+'Dados & Engenharia de Sistemas':'Data & Systems Engineering',
+'Associate Dados Pleno no COP, com três anos de atuação em dados aplicados à operação logística. Formado em Logística e Tecnologia, desenvolvo sistemas de monitoramento, planejamento de capacidade e gestão operacional, do dado à interface.':'Data Associate (mid-level) at the COP, with three years of experience applying data to logistics operations. With a degree in Logistics and Technology, I build monitoring, capacity planning and operations management systems, from raw data to the interface.',
+'Conheça meus projetos':'See my projects','role para explorar':'scroll to explore',
+'produtividade de empacotamento, jan→nov de 2026':'packing productivity, Jan→Nov 2026','projetos neste índice':'projects in this index','commits próprios entre julho e dezembro de 2026':'own commits from July to December 2026','lead time recebido → empacotado, jan→nov de 2026':'lead time, received → packed, Jan→Nov 2026',
+'Minha stack':'My stack','Tendência · jan → nov 2026':'Trend · Jan → Nov 2026','Produtividade de empacotamento':'Packing productivity','Lead time: recebido → empacotado':'Lead time: received → packed','Lead time: first mile → empacotado':'Lead time: first mile → packed','Absenteísmo':'Absenteeism',
+'Indicadores da operação em tendência':'Operational indicators over time','carrossel':'carousel','Indicador anterior':'Previous indicator','Próximo indicador':'Next indicator','Alternar tema claro e escuro':'Toggle light and dark theme',
+'selecionados':'selected',
+'Plataforma operacional do COP: recebimento, expedição, esteiras, backlog e planejamento em um só lugar.':'The COP operations platform: inbound, outbound, conveyors, backlog and planning in one place.',
+'Do MVP à ferramenta oficial aprovada pela companhia, com cerca de 25 seções em uso na operação.':'From MVP to the company-approved official tool, with about 25 sections in daily operational use.',
+'Telas geradas a partir do código, com dados fictícios.':'Screens rendered from the source code, with fictitious data.',
+'Papel':'Role','Fases':'Phases','Problema':'Problem','Solução':'Solution','Capítulos':'Milestones','Resultados':'Results','Sem dado público':'No public data','Arquitetura':'Architecture','Tecnologias':'Technologies','Situação':'Status',
+'Idealizador e desenvolvedor principal. Autor de cerca de 60% dos commits da versão oficial; conduzi a passagem do MVP para a plataforma própria e a evolução dos módulos com o time.':'Creator and lead developer. Author of about 60% of the commits in the official version; I led the move from the MVP to a dedicated platform and the evolution of its modules with the team.',
+'Fase 1 · Pulso, o MVP':'Phase 1 · Pulso, the MVP','Fase 2 · Jarvis oficial':'Phase 2 · Official Jarvis','jul–ago 2026':'Jul–Aug 2026','set–dez 2026':'Sep–Dec 2026',
+'Portal publicado em julho, lendo planilhas por conta de serviço, com coletores em Python que extraem fila de docas, docas e expedição a cada ciclo.':'Portal launched in July, reading spreadsheets through a service account, with Python collectors pulling the dock queue, docks and outbound data every cycle.',
+'Servidor próprio em Node.js com PostgreSQL e histórico, verificação de login em duas etapas e cerca de 25 seções. Aprovado como ferramenta oficial.':'Dedicated Node.js server with PostgreSQL and history, two-step login verification and about 25 sections. Approved as the official tool.',
+'Os indicadores de cada etapa da operação ficavam em planilhas separadas. Cada área consultava a sua, sem uma visão única do turno e sem histórico confiável para comparar dias e semanas.':'Each stage of the operation kept its indicators in separate spreadsheets. Every team checked its own, with no single view of the shift and no reliable history to compare days and weeks.',
+'Uma plataforma com uma seção por etapa da operação, de recebimento e expedição a esteiras, backlog, planejamento de mão de obra e scorecard, construída sobre um motor de painéis reutilizável. Os dados chegam por coletores automáticos e sincronizações agendadas, ficam guardados em banco relacional e podem ser exibidos em modo TV na operação.':'A platform with one section per stage of the operation, from inbound and outbound to conveyors, backlog, labor planning and scorecard, built on a reusable dashboard engine. Data arrives through automated collectors and scheduled syncs, is stored in a relational database and can be shown in TV mode on the floor.',
+'Julho: Pulso publicado como MVP':'July: Pulso launched as the MVP','Julho: motor de painéis reutilizável':'July: reusable dashboard engine','Setembro: servidor próprio e PostgreSQL':'September: dedicated server and PostgreSQL','Setembro: login em duas etapas':'September: two-step login','Novembro: Score Card com sincronização diária':'November: Score Card with daily sync',
+'Cerca de 25 seções e modo de exibição em TV':'About 25 sections and a TV display mode','Node.js/Express, 33 endpoints, login em duas etapas':'Node.js/Express, 33 endpoints, two-step login','PostgreSQL com histórico':'PostgreSQL with history','Coletores em Python e sincronizações agendadas':'Python collectors and scheduled syncs','Árvore de KPIs, forecast e insights no navegador':'KPI tree, forecast and in-browser insights',
+'Monitor de não conformidades e ocorrências, com registro e acompanhamento das ações corretivas.':'Non-conformity and incident monitor, with logging and follow-up of corrective actions.',
+'Reuniu o monitoramento de ocorrências e as ações corretivas numa central única de acesso aos sistemas da área.':'Brought incident monitoring and corrective actions into a single access hub for the team’s systems.',
+'Desenvolvedor. Também construí a central de acesso que reúne os sistemas da área.':'Developer. I also built the access hub that brings the team’s systems together.',
+'Não conformidades e ocorrências eram registradas sem um ponto central para acompanhar as ações, o que dificultava cobrar prazos e responsáveis.':'Non-conformities and incidents were logged with no central place to track actions, which made it hard to hold owners and deadlines accountable.',
+'Monitor centralizado com registro de ações por caso e geração automática de apresentações, dentro de uma central de acesso única para os sistemas da área.':'A central monitor with per-case action logging and automatic slide generation, inside a single access hub for the team’s systems.',
+'Central de acesso que reúne os sistemas':'Access hub bringing the systems together','Painel de monitoramento':'Monitoring dashboard','Funções serverless compartilhadas':'Shared serverless functions','Registros em planilhas':'Records in spreadsheets','Registro e acompanhamento de ações':'Action logging and follow-up','Apresentações geradas automaticamente':'Automatically generated slides','Funções serverless':'Serverless functions',
+'Contribuição de setembro a dezembro de 2025. Descrição em preparação.':'Contribution from September to December 2025. Description in progress.','Contexto em breve':'Context coming soon',
+'Contribuição de setembro a dezembro de 2025. Descrição, arquitetura, tecnologias e imagens entram quando o contexto chegar.':'Contribution from September to December 2025. Description, architecture, technologies and images will be added once the context is ready.',
+'Observar para Proteger: registro digital de desvios de segurança, com fluxo de aprovação e alerta por e-mail.':'Observe to Protect: digital logging of safety deviations, with an approval flow and e-mail alerts.',
+'Cada desvio registrado gera alerta automático por e-mail e alimenta o scorecard de segurança no Jarvis.':'Every logged deviation triggers an automatic e-mail alert and feeds the safety scorecard in Jarvis.',
+'Desenvolvedor.':'Developer.',
+'Cada desvio de segurança observado precisava ser registrado, receber uma ação corretiva e chegar rapidamente a quem deve agir.':'Every observed safety deviation had to be logged, get a corrective action and quickly reach whoever needs to act.',
+'Formulário digital de observação com fluxo de aprovação e alerta automático por e-mail a cada registro. Os registros alimentam o scorecard de segurança no Jarvis.':'A digital observation form with an approval flow and an automatic e-mail alert for every entry. Entries feed the safety scorecard in Jarvis.',
+'Formulário de observação':'Observation form','Fluxo de aprovação':'Approval flow','Alerta automático por e-mail':'Automatic e-mail alert','Indicadores no scorecard do Jarvis':'Indicators in the Jarvis scorecard',
+'Digital Twin da operação: replica a planta a partir dos desenhos DWG e simula maquinário e fluxo em 3D.':'A digital twin of the operation: replicates the facility from DWG drawings and simulates machinery and flow in 3D.',
+'Planta replicada em 3D a partir dos DWGs, com simulação do maquinário, em dez dias de desenvolvimento.':'Facility replicated in 3D from the DWGs, with machinery simulation, in ten days of development.',
+'Avaliar mudanças de layout e de fluxo exigia testar na própria operação, sem uma réplica fiel da planta e do maquinário para simular antes.':'Evaluating layout and flow changes meant testing on the live operation, with no faithful replica of the facility and machinery to simulate first.',
+'Digital Twin no navegador que reproduz a planta a partir dos desenhos técnicos (DWG) e simula a operação sobre ela: maquinário em movimento, fluxo de pacotes e sacas, postos de indução e operadores, com premissas editáveis e modo de imagem realista.':'An in-browser digital twin that rebuilds the facility from technical drawings (DWG) and simulates the operation on top of it: moving machinery, parcel and bag flow, induction stations and operators, with editable assumptions and a photorealistic image mode.',
+'Twin de uma esteira':'Twin of a single conveyor','Planta com três esteiras':'Facility with three conveyors','Planta unificada com o maquinário de triagem':'Unified facility with the sorting machinery','Visão 3D da esteira integrada ao Jarvis':'3D conveyor view embedded in Jarvis',
+'Cena 3D no navegador, com modo foto':'In-browser 3D scene with photo mode','Simulação de operações e maquinário':'Operations and machinery simulation','Planta replicada dos desenhos técnicos (DWG)':'Facility replicated from technical drawings (DWG)','Render realista por path tracing':'Photorealistic path-traced rendering',
+'Sistema de Absenteísmo':'Absenteeism System',
+'Gestão de presença da operação: registro diário por líder, atestados, planejamento de escala e relatórios.':'Attendance management for the operation: daily check-in by team lead, medical notes, shift planning and reports.',
+'Absenteísmo da operação caiu 44,1% entre janeiro e novembro de 2026, no período de uso do sistema.':'Operational absenteeism fell 44.1% from January to November 2026, during the period the system was in use.',
+'Project manager e mentor. Conduzi o escopo, as prioridades e as entregas do projeto e acompanhei o time de desenvolvimento como mentor, do levantamento do problema à entrada em produção.':'Project manager and mentor. I owned scope, priorities and delivery, and mentored the development team from problem discovery to production.',
+'Presença controlada em planilhas dispersas, sem padrão de registro, sem visão em tempo real do absenteísmo e sem histórico de alterações.':'Attendance was tracked in scattered spreadsheets, with no standard entry format, no real-time view of absenteeism and no change history.',
+'Sistema web para registrar a presença diária por líder, anexar atestados e suspensões, planejar a escala com detecção de conflitos e gerar relatórios com exportação. Tem perfis de acesso por função, auditoria de alterações e aparece no menu do Jarvis desde 31 de julho de 2026.':'A web system for team leads to record daily attendance, attach medical notes and suspensions, plan shifts with conflict detection and export reports. It has role-based access, change auditing, and has been in the Jarvis menu since July 31, 2026.',
+'Registro diário de presença, atestados e suspensões':'Daily attendance, medical notes and suspensions','Histórico de alterações de presença com autor':'Attendance change history with author','Planejamento: conflitos de escala e premissas de labor por turno':'Planning: shift conflicts and labor assumptions per shift','Sincronização diária migrada para um pipeline no Airflow':'Daily sync moved to an Airflow pipeline',
+'O absenteísmo da operação caiu de 5,72% em janeiro para 3,2% em novembro de 2026 (−44,1%), no período de uso do sistema.':'Operational absenteeism dropped from 5.72% in January to 3.2% in November 2026 (−44.1%), during the period the system was in use.',
+'Next.js 14 e React, com Tailwind e gráficos em Recharts':'Next.js 14 and React, with Tailwind and Recharts charts','API REST em Node.js/Express, login JWT e perfis de acesso':'Node.js/Express REST API, JWT login and access roles','PostgreSQL com migrações em SQL, sem ORM':'PostgreSQL with SQL migrations, no ORM','Sincronização diária do cadastro com planilhas (Python) e importação em massa por Excel':'Daily roster sync from spreadsheets (Python) and bulk Excel import','Painéis de risco de falta, perda de capacidade e conflitos de escala':'Dashboards for absence risk, capacity loss and shift conflicts',
+'Gênesis':'Genesis',
+'Em desenvolvimento, previsto para 2027. Plataforma própria de planejamento estratégico e inteligência operacional, preparada para vários sites.':'In development, planned for 2027. An in-house platform for strategic planning and operational intelligence, built for multiple sites.',
+'Arquitetura e cronograma definidos; V1 prevista para janeiro de 2027.':'Architecture and roadmap defined; V1 planned for January 2027.',
+'Idealizador e responsável pelo produto: defino a arquitetura e valido e aprovo cada etapa.':'Creator and product owner: I define the architecture and validate and sign off each stage.',
+'O planejamento da operação depende de dados, premissas, forecast e memória de cálculo espalhados em planilhas, sem versão oficial, sem trilha de aprovação e difícil de replicar em outros sites.':'Operational planning relies on data, assumptions, forecasts and calculation logic scattered across spreadsheets, with no official version, no approval trail and no easy way to replicate it at other sites.',
+'Software próprio que reúne dados, premissas com vigência e aprovação, forecast oficial, memória de cálculo diária em sete passos, recálculo intraday de hora em hora e painéis de KPIs.':'In-house software that brings together data, versioned and approved assumptions, the official forecast, a seven-step daily calculation trail, hourly intraday recalculation and KPI dashboards.',
+'Dez 2026: documento de arquitetura e cronograma':'Dec 2026: architecture document and roadmap','Jan 2027: backend e V1 no ar':'Jan 2027: backend and V1 live','Fev 2027: operação de teste em paralelo':'Feb 2027: parallel test run','Mar–jun 2027: KPIs, alertas, forecast com ML e expansão':'Mar–Jun 2027: KPIs, alerts, ML forecasting and rollout',
+'Em desenvolvimento.':'In development.',
+'Cadastros, premissas, plano diário e painel intraday':'Master data, assumptions, daily plan and intraday dashboard','API com escritas controladas, perfis e aprovações':'API with controlled writes, roles and approvals','PostgreSQL com 7 schemas e migrations':'PostgreSQL with 7 schemas and migrations','Ingestão horária e recálculo intraday':'Hourly ingestion and intraday recalculation','Forecast baseline, depois ETS e modelos de ML':'Baseline forecast, then ETS and ML models',
+'De julho a dezembro de 2026, do primeiro commit do Jarvis ao início do Gênesis. Antes disso, de setembro a dezembro de 2025, veio a contribuição no Spot Driver.':'From July to December 2026, from the first Jarvis commit to the start of Genesis. Before that, from September to December 2025, came the Spot Driver contribution.',
+'Projeto':'Project','hoje':'today','Jarvis oficial':'Official Jarvis','set–dez de 2025, antes desta janela':'Sep–Dec 2025, before this window','Gênesis (2027)':'Genesis (2027)',
+'Julho':'July','Agosto e setembro':'August and September','Outubro a dezembro':'October to December',
+'Primeira versão do Pulso, o MVP do Jarvis':'First version of Pulso, the Jarvis MVP','Pulso publicado, primeira versão estável':'Pulso launched, first stable version','Integração com planilhas passa a usar conta de serviço':'Spreadsheet integration moves to a service account','Motor de painéis reutilizável':'Reusable dashboard engine','Sistema de Absenteísmo entra no menu do Jarvis':'Absenteeism System added to the Jarvis menu',
+'Início do Sentinela CCO':'Sentinela CCO kicks off','Jarvis oficial: servidor próprio e PostgreSQL com histórico':'Official Jarvis: dedicated server and PostgreSQL with history','Login com segundo fator':'Two-factor login','Início do HSE':'HSE kicks off',
+'Início do Nexus: Digital Twin da esteira':'Nexus kicks off: conveyor digital twin','Nexus: planta unificada com o maquinário':'Nexus: unified facility with machinery','HSE com alerta automático por e-mail':'HSE gets automatic e-mail alerts','Score Card no Jarvis, com sincronização diária':'Score Card in Jarvis, with daily sync','Gênesis: documento de arquitetura e cronograma para 2027':'Genesis: architecture document and 2027 roadmap',
+'Próximos passos':'Next steps','Agora':'Now','Imagens dos projetos':'Project images','Telas geradas a partir do código, com dados fictícios, revisadas antes de entrar.':'Screens rendered from the source code with fictitious data, reviewed before publishing.','Backend e V1 em janeiro, operação de teste em fevereiro e expansão até junho de 2027.':'Backend and V1 in January, a test run in February and rollout through June 2027.','Depois':'Later','Descrição, arquitetura, tecnologias e imagens do Spot Driver.':'Spot Driver description, architecture, technologies and images.',
+'Vamos':'Let’s','conversar?':'talk?','Perfil e canais de contato.':'Profile and contact channels.','Retrato em breve':'Portrait coming soon','Problemas reais.':'Real problems.','Soluções com tecnologia.':'Technology-driven solutions.',
+'Perfil':'Profile','Cargo':'Position','Associate Dados Pleno':'Data Associate (mid-level)','Formação':'Education','Logística e Tecnologia':'Logistics and Technology','Experiência':'Experience','Três anos de atuação profissional na área de dados do COP.':'Three years of professional experience on the COP data team.','Idiomas':'Languages','Inglês avançado (C1)':'Advanced English (C1)','Canais':'Channels',
+'Dados, sistemas e interfaces':'Data, systems and interfaces','Prévia · dezembro de 2026':'Preview · December 2026',
+'Imagem ampliada':'Enlarged image','Imagem anterior':'Previous image','Próxima imagem':'Next image','Fechar':'Close','Idioma':'Language','Competências':'Skills','Engenharia de dados':'Data engineering','Desenvolvimento de sistemas':'Systems development','BI e indicadores':'BI and KPIs','Melhoria contínua':'Continuous improvement','Power BI · KPIs operacionais':'Power BI · operational KPIs','3 anos':'3 years','dados na operação':'data in operations','projetos no portfólio':'projects in this portfolio','ferramenta oficial da companhia':'company-approved official tool','commits em 2026':'commits in 2026','Trajetória':'Career path','Auxiliar Administrativo':'Administrative Assistant','Assistente de Operações':'Operations Assistant','Analista de Logística':'Logistics Analyst','Associate Operations Jr':'Operations Associate (junior)','Associate Dados Pleno':'Data Associate (mid-level)','Próximo capítulo':'Next chapter','Retrato de Roberto Barboza':'Portrait of Roberto Barboza','Copiar link':'Copy link','Link copiado':'Link copied','Copie o link ao lado':'Copy the link shown'
+};
+const MO={jan:'Jan',fev:'Feb',mar:'Mar',abr:'Apr',mai:'May',jun:'Jun',jul:'Jul',ago:'Aug',set:'Sep',out:'Oct',nov:'Nov',dez:'Dec'};
+const mo=s=>s.replace(/\b(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b/g,m=>MO[m]);
+const num=s=>s.replace(/(\d),(\d)/g,'$1.$2');
+const R=[
+ [/^Imagens de (.+)$/,(m,a)=>'Images of '+X(a)],
+ [/^Imagem anterior de (.+)$/,(m,a)=>'Previous image of '+X(a)],
+ [/^Próxima imagem de (.+)$/,(m,a)=>'Next image of '+X(a)],
+ [/^Ampliar tela (\d+) de (\d+) de (.+)$/,(m,a,b,c)=>`Enlarge screen ${a} of ${b} of ${X(c)}`],
+ [/^(out|dez|mai|jul) (\d{4}): (.+)$/,(m,a,b,c)=>`${MO[a]} ${b}: ${X(c)}`],
+ [/^2027: (.+)$/,(m,a)=>'2027: '+X(a)],
+ [/^Copiar link de (.+)$/,(m,a)=>'Copy link to '+X(a)],
+ [/^Mostrar (.+)$/,(m,a)=>'Show '+X(a)],
+ [/^Imagem (\d+) de (\d+)$/,(m,a,b)=>`Image ${a} of ${b}`],
+ [/^(.+): tela (\d+) de (\d+), com dados fictícios$/,(m,a,b,c)=>`${X(a)}: screen ${b} of ${c}, with fictitious data`],
+ [/^(.+) · (\d+)\/(\d+)$/,(m,a,b,c)=>`${X(a)} · ${b}/${c}`],
+ [/^(maior|menor) é melhor · nov × out (.+)$/,(m,a,b)=>`${a==='maior'?'higher':'lower'} is better · Nov vs Oct ${num(b)}`],
+ [/^([a-z]{3})\/26 · (.+)$/,(m,a,b)=>`${MO[a]||a} 2026 · ${num(b)}`],
+ [/^(?:(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)(?:[–-](?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez))?(?: \d{4})?|– ?(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez) \d{4})$/,m=>mo(m)],
+ [/^(\d{1,2}) (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)$/,(m,a,b)=>`${MO[b]} ${a}`],
+ [/^[+−\-]?[\d.]*\d,\d+ ?%?$/,m=>num(m)]
+];
+const X=s=>{const e=T(s);return e===null?s:e};
+function T(s){if(D[s]!==undefined)return D[s];for(const [re,f] of R){if(re.test(s))return s.replace(re,f)}return null}
+const orig=new WeakMap(),attrs=['aria-label','alt','title','placeholder','aria-roledescription'];
+let lang='pt',busy=false;
+const trText=n=>{const v=n.nodeValue,t=v.trim();if(!t)return;const e=T(t);if(e===null||e===t)return;if(!orig.has(n))orig.set(n,v);busy=true;n.nodeValue=v.replace(t,e);busy=false};
+const trEl=el=>{attrs.forEach(a=>{const v=el.getAttribute&&el.getAttribute(a);if(!v)return;const e=T(v.trim());if(e!==null&&e!==v){const k='data-pt-'+a;if(!el.hasAttribute(k))el.setAttribute(k,v);busy=true;el.setAttribute(a,e);busy=false}})};
+const walk=root=>{if(root.nodeType===3){trText(root);return}if(root.nodeType!==1||root.closest('script,style'))return;trEl(root);root.querySelectorAll('*').forEach(trEl);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('script,style'))trText(n)};
+const restore=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;busy=true;while(n=w.nextNode())if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}
+ document.querySelectorAll('*').forEach(el=>attrs.forEach(a=>{const k='data-pt-'+a;if(el.hasAttribute(k)){el.setAttribute(a,el.getAttribute(k));el.removeAttribute(k)}}));busy=false};
+const mo2=new MutationObserver(ms=>{if(busy||lang!=='en')return;ms.forEach(m=>{if(m.type==='characterData'){orig.delete(m.target);trText(m.target)}else if(m.type==='attributes'){const k='data-pt-'+m.attributeName;m.target.removeAttribute(k);trEl(m.target)}else m.addedNodes.forEach(walk)})});
+const btns=[...document.querySelectorAll('.lg button')];
+const meta=document.querySelector('meta[name=description]');
+const set=l=>{if(l===lang)return;lang=l;document.documentElement.lang=l==='en'?'en':'pt-BR';btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ if(l==='en'){document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.ptHtml=e.innerHTML;e.innerHTML=e.dataset.en});walk(document.body);mo2.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs})}else{mo2.disconnect();restore();document.querySelectorAll('[data-pt-html]').forEach(e=>{e.innerHTML=e.dataset.ptHtml;delete e.dataset.ptHtml})}};
+btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+})();
+
+}
+</script>
+</body>
+</html>
