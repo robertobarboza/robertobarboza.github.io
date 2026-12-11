@@ -355,10 +355,10 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
 .trl .tm::before{content:"";position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#f1eee8;border:1.5px solid #1249a6;box-sizing:border-box;transform:scale(0);transition:transform .25s}
 .trl .fl{position:absolute;left:0;bottom:2px;width:1.5px;height:20px;background:#f1eee8;box-shadow:0 0 0 .5px rgba(6,17,44,.6);transform:scaleY(0);transform-origin:bottom;transition:transform .25s}
 .trl .fl::after{content:"";position:absolute;left:1.5px;top:0;width:11px;height:8px;background:#1249a6;clip-path:polygon(0 0,100% 50%,0 100%);transform:scaleX(0);transform-origin:left;transition:transform .25s .1s}
-.trl .go .fl{height:26px}.trl .go .fl::after{width:14px;height:10px;background:#2f6bff}
+.trl .tgo .fl{height:26px}.trl .tgo .fl::after{width:14px;height:10px;background:#2f6bff}
 .trl .tl{position:absolute;right:6px;bottom:28px;display:block;white-space:nowrap;padding:5px 8px 6px;background:rgba(241,238,232,.94);border:1px solid rgba(16,27,48,.14);color:#101b30;font:500 11px/1.25 var(--sans,inherit);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;box-shadow:0 6px 18px -10px rgba(16,27,48,.35)}
 .trl .tl em{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1249a6;margin-bottom:1px}
-.trl .go .tl{right:auto;left:16px;bottom:-4px;background:#101b30;color:#f1eee8;border-color:#101b30}.trl .go .tl em{color:#8fb0ff}
+.trl .tgo .tl{right:auto;left:16px;bottom:-4px;background:#101b30;color:#f1eee8;border-color:#101b30}.trl .tgo .tl em{color:#8fb0ff}
 .trl .tm:nth-child(2) .tl{right:auto;left:-10px}
 .art.on .trl .tp{stroke-dashoffset:0;transition:stroke-dashoffset 2.6s cubic-bezier(.45,.05,.4,1)}
 .art.on .trl .tm::before{transform:scale(1);transition-delay:var(--d)}
@@ -366,7 +366,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
 .art.on .trl .fl::after{transform:scaleX(1);transition-delay:calc(var(--d) + .15s)}
 .art.on .trl .tl{opacity:1;transform:none;transition-delay:calc(var(--d) + .2s)}
 @media(prefers-reduced-motion:reduce){.trl *,.trl *::before,.trl *::after{transition-duration:0s!important;transition-delay:0s!important}}
-@media(max-width:700px){.trl .tl{font-size:0;padding:3px 5px;bottom:24px}.trl .tl em{font-size:9px;margin:0}.trl .fl{height:16px}.trl .go .fl{height:20px}.trl .go .tl{bottom:28px}}
+@media(max-width:700px){.trl .tl{font-size:0;padding:3px 5px;bottom:24px}.trl .tl em{font-size:9px;margin:0}.trl .fl{height:16px}.trl .tgo .fl{height:20px}.trl .tgo .tl{bottom:28px}}
 .trl .tp2{fill:none;stroke:#101b30;stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.2px rgba(241,238,232,.95));opacity:0;transition:opacity .3s}.art.on .trl .tp2{opacity:.95;transition:opacity .6s 2.7s}
 @media(max-width:700px){.kpi b{font-size:16.5px;hyphens:manual}.kpi .kn0{margin-bottom:10px}.kpi span{white-space:normal;overflow:visible}.kpi>div{min-width:0}.kpi p{min-width:0}}
 .stack{grid-template-columns:minmax(0,1fr)!important}.stack .chart{margin-left:calc(-1 * var(--gut))}.stack .chart .tk{left:var(--gut)}@media(min-width:761px){.stack .chart .knav{left:calc(var(--gut) - 8px)}}.kpi>div{align-items:flex-start}
@@ -386,6 +386,56 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
 .lk .lu{display:none!important}
 .pa{font-size:12.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);overflow-wrap:anywhere}
 .pa:hover{text-decoration-color:currentColor}
+.trl .tp{stroke-width:2.4;filter:drop-shadow(1.5px 2px 0 rgba(6,17,44,.55)) drop-shadow(0 0 1.5px rgba(6,17,44,.8))}
+.trl .tm::before{box-shadow:1.5px 1.5px 0 rgba(6,17,44,.6)}
+.trl .fl{width:2px;box-shadow:1.5px 1.5px 0 rgba(6,17,44,.5)}
+.trl .fl::after{filter:drop-shadow(1.5px 1.5px 0 rgba(6,17,44,.45))}
+.trl .tl{border:1px solid #101b30;box-shadow:4px 4px 0 #101b30}
+.trl .tgo .tl{box-shadow:4px 4px 0 #1249a6;border-color:#f1eee8}
+:root:not([data-theme=dark]) .trl .tm.lt .fl{background:#1249a6}
+:root:not([data-theme=dark]) .trl .tm.lt .fl::after{background:#1249a6}
+:root:not([data-theme=dark]) .trl .tm.lt::before{background:#1249a6;border-color:#f1eee8}
+:root:not([data-theme=dark]) .trl .tl.lt{background:#1249a6;color:#f1eee8;border-color:#101b30}
+:root:not([data-theme=dark]) .trl .tl.lt em{color:#c9d6f2}
+:root[data-theme=dark] .trl .tl{box-shadow:4px 4px 0 #06112c}
+
+.pt{cursor:pointer;outline:none}
+.pt img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pt:hover img,.pt.on img,.pt:focus-visible img{transform:scale(1.04)}
+.pt:focus-visible::before{border-width:2.5px}
+.pt::after{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pt:hover::after,.pt.on::after,.pt:focus-visible::after{transform:rotate(120deg)}
+.orb{list-style:none;margin:0;padding:0;position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
+.orb svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
+.orb path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:var(--l) var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset .35s ease-out;transition-delay:calc(var(--i)*60ms)}
+.orb circle{fill:var(--blue);stroke:var(--bg);stroke-width:1.5;opacity:0;transition:opacity .25s;transition-delay:calc(var(--i)*60ms)}
+.orb li{position:absolute;left:var(--lx);top:var(--ly);width:0;height:0}
+.orb span{position:absolute;left:0;top:0;transform:translate(8px,-50%);white-space:nowrap;padding:5px 10px 6px;background:#f1eee8;color:#101b30;border:1px solid #101b30;box-shadow:4px 4px 0 #101b30;font:500 12.5px/1.25 var(--sans,inherit);opacity:0;transition:opacity .28s,transform .35s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*60ms + 120ms)}
+.orb em{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#1249a6;margin-bottom:1px}
+.pt:hover .orb path,.pt.on .orb path,.pt:focus-visible .orb path{stroke-dashoffset:0}
+.pt:hover .orb circle,.pt.on .orb circle,.pt:focus-visible .orb circle{opacity:1}
+.pt:hover .orb span,.pt.on .orb span,.pt:focus-visible .orb span{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.orb li:nth-child(2n) span{background:#1249a6;color:#f1eee8}
+.orb li:nth-child(2n) em{color:#c9d6f2}
+:root[data-theme=dark] .orb span{border-color:#f1eee8;box-shadow:4px 4px 0 #06112c}
+:root[data-theme=dark] .orb li:nth-child(2n) span{box-shadow:4px 4px 0 #f1eee8}
+@media(max-width:760px){
+ .orb{position:absolute;left:-12px;top:calc(100% + 30px);width:min(calc(100vw - 48px),420px);height:auto;display:flex;flex-wrap:wrap;gap:10px}
+ .pt{transition:margin-bottom .3s}
+ .orb svg{display:none}
+ .orb li{position:static;width:auto;height:auto}
+ .orb span{position:static;display:block;white-space:normal;transform:translateY(6px)}
+ .pt:hover .orb span,.pt.on .orb span,.pt:focus-visible .orb span{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.orb *,.orb *::before,.orb *::after,.pt::after,.pt img{transition:none!important}}
+
+.trl .tl{background:rgba(241,238,232,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-color:rgba(16,27,48,.75);box-shadow:3px 3px 0 rgba(16,27,48,.6)}
+.trl .tgo .tl{background:rgba(16,27,48,.8);border-color:rgba(241,238,232,.7);box-shadow:3px 3px 0 rgba(18,73,166,.7)}
+:root:not([data-theme=dark]) .trl .tl.lt{background:rgba(18,73,166,.8);border-color:rgba(16,27,48,.75)}
+:root[data-theme=dark] .trl .tl{box-shadow:3px 3px 0 rgba(6,17,44,.6)}
+
+.trl .tp2{stroke:#f1eee8;stroke-width:2.6;stroke-dasharray:.5 6;filter:drop-shadow(1.5px 2px 0 rgba(6,17,44,.55)) drop-shadow(0 0 1.5px rgba(6,17,44,.8))}
+.trl .tgo .tl{left:14px;right:auto;top:8px;bottom:auto!important}
 </style>
 </head>
 <body>
@@ -426,7 +476,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
     <div class="cir" data-p="-6"></div>
     <div class="cir2" data-p="-6"></div>
     <img class="mtn" src="mtn.webp" alt="" width="915" height="430" data-p="-4">
-    <div class="trl" data-p="-4"><svg viewBox="0 0 915 430" preserveAspectRatio="none"><path class="tp" d="M48,425 L54,420 L60,415 L66,411 L72,406 L78,401 L84,396 L90,391 L96,387 L102,383 L108,379 L114,375 L120,371 L126,367 L132,363 L138,359 L144,355 L150,351 L156,347 L162,342 L168,337 L174,332 L180,327 L186,323 L192,318 L198,313 L204,309 L210,305 L216,301 L222,298 L228,294 L234,290 L240,286 L246,282 L252,279 L258,275 L264,272 L270,270 L276,269 L282,267 L288,265 L294,263 L300,262 L306,263 L312,265 L318,267 L324,269 L330,270 L336,272 L342,272 L348,269 L354,266 L360,262 L366,259 L372,256 L378,253 L384,248 L390,243 L396,237 L402,232 L408,227 L414,222 L420,216 L426,203 L432,190 L438,177 L444,164 L450,150 L456,137 L462,123 L468,110 L474,100 L480,92 L486,84 L492,76 L498,68 L504,61 L510,54 L512,52"/><path class="tp2" d="M512,52 L516,47 L520,42 L524,38 L528,33 L532,30 L534,21"/></svg><span class="tm" style="left:6.56%;top:96.51%" data-i="0"><i class="fl"></i><b class="tl"><em>dez 2022</em>Assistente de Operações</b></span><span class="tm" style="left:32.79%;top:60.93%" data-i="2"><i class="fl"></i><b class="tl"><em>mai 2024</em>Analista de Logística</b></span><span class="tm" style="left:45.90%;top:50.23%" data-i="3"><i class="fl"></i><b class="tl"><em>jul 2025</em>Associate Operations Jr</b></span><span class="tm" style="left:50.49%;top:28.60%" data-i="4"><i class="fl"></i><b class="tl"><em>jul 2026</em>Associate Dados Pleno</b></span><span class="tm go" style="left:55.96%;top:12.09%" data-i="5"><i class="fl"></i><b class="tl"><em>2027</em>Próximo capítulo</b></span></div>
+    <div class="trl" data-p="-4"><svg viewBox="0 0 915 430" preserveAspectRatio="none"><path class="tp" d="M48,425 L54,420 L60,415 L66,411 L72,406 L78,401 L84,396 L90,391 L96,387 L102,383 L108,379 L114,375 L120,371 L126,367 L132,363 L138,359 L144,355 L150,351 L156,347 L162,342 L168,337 L174,332 L180,327 L186,323 L192,318 L198,313 L204,309 L210,305 L216,301 L222,298 L228,294 L234,290 L240,286 L246,282 L252,279 L258,275 L264,272 L270,270 L276,269 L282,267 L288,265 L294,263 L300,262 L306,263 L312,265 L318,267 L324,269 L330,270 L336,272 L342,272 L348,269 L354,266 L360,262 L366,259 L372,256 L378,253 L384,248 L390,243 L396,237 L402,232 L408,227 L414,222 L420,216 L426,203 L432,190 L438,177 L444,164 L450,150 L456,137 L462,123 L468,110 L474,100 L480,92 L486,84 L492,76 L498,68 L504,61 L510,54 L512,52"/><path class="tp2" d="M512,52 L516,47 L520,42 L524,38 L528,33 L532,30 L534,21"/></svg><span class="tm" style="left:6.56%;top:96.51%" data-i="0"><i class="fl"></i><b class="tl"><em>dez 2022</em>Assistente de Operações</b></span><span class="tm" style="left:32.79%;top:60.93%" data-i="2"><i class="fl"></i><b class="tl"><em>mai 2024</em>Analista de Logística</b></span><span class="tm" style="left:45.90%;top:50.23%" data-i="3"><i class="fl"></i><b class="tl"><em>jul 2025</em>Associate Operations Jr</b></span><span class="tm" style="left:50.49%;top:28.60%" data-i="4"><i class="fl"></i><b class="tl"><em>jul 2026</em>Associate Dados Pleno</b></span><span class="tm tgo" style="left:55.96%;top:12.09%" data-i="5"><i class="fl"></i><b class="tl"><em>2027</em>Próximo capítulo</b></span></div>
     <svg class="st" data-p="18" viewBox="0 0 100 100"><use href="#star"/></svg>
     <a class="scr" href="#projetos" tabindex="-1"><span>role para explorar</span><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
    </div>
@@ -462,7 +512,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
  <div class="in">
   <div class="sh rv"><h2 id="h-ct">Vamos <em>conversar?</em></h2><p>Perfil e canais de contato.</p></div>
   <div class="ct">
-   <div class="who"><figure class="pt" id="pt"><img src="img/retrato.webp" width="720" height="720" alt="Retrato de Roberto Barboza" decoding="async"><svg class="pst" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg></figure><p class="q">Problemas reais.<span>Soluções com tecnologia.</span></p></div>
+   <div class="who"><figure class="pt" id="pt" tabindex="0" role="button" aria-expanded="false" aria-label="Formação e capacitação"><img src="img/retrato.webp" width="720" height="720" alt="Retrato de Roberto Barboza" decoding="async"><svg class="pst" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><ul class="orb"><li style="--i:0"><span><em>Formação</em>Logística e Tecnologia</span></li><li style="--i:1"><span><em>Certificação</em>Lean Six Sigma Yellow Belt (Udemy)</span></li><li style="--i:2"><span><em>Idioma</em>Inglês avançado (C1)</span></li><li style="--i:3"><span><em>Dados</em>SQL, Python e PostgreSQL</span></li><li style="--i:4"><span><em>Sistemas</em>React, Node.js e Docker</span></li><li style="--i:5"><span><em>BI</em>Power BI</span></li></ul></figure><p class="q">Problemas reais.<span>Soluções com tecnologia.</span></p></div>
    <div class="dls">
     <div><span class="lab">Perfil</span><dl id="pf"></dl></div>
     <div><span class="lab">Canais</span><dl id="cn"></dl></div>
@@ -483,7 +533,7 @@ const STG=['Interface','Application','Database','Processing','Intelligence'];
 const ND='Sem dado público';
 /* d: [mês início, mês fim] em 2026; im: telas geradas com dados fictícios (img/) */
 const P=[
- {n:'Jarvis',rs:'Do MVP à ferramenta oficial aprovada pela companhia, com cerca de 25 seções em uso na operação.',im:['jarvis-1', 'jarvis-2'],s:'Plataforma operacional do COP: recebimento, expedição, esteiras, backlog e planejamento em um só lugar.',d:[7,12],mo:'bars',
+ {n:'Jarvis',rs:'Do MVP à ferramenta oficial aprovada pela companhia, com cerca de 25 seções em uso na operação.',im:['jarvis-1', 'jarvis-2', 'jarvis-login'],s:'Plataforma operacional do COP: recebimento, expedição, esteiras, backlog e planejamento em um só lugar.',d:[7,12],mo:'bars',
   rl:'Idealizador e desenvolvedor principal. Autor de cerca de 60% dos commits da versão oficial; conduzi a passagem do MVP para a plataforma própria e a evolução dos módulos com o time.',
   ph:[['Fase 1 · Pulso, o MVP','jul–ago 2026','Portal publicado em julho, lendo planilhas por conta de serviço, com coletores em Python que extraem fila de docas, docas e expedição a cada ciclo.'],['Fase 2 · Jarvis oficial','set–dez 2026','Servidor próprio em Node.js com PostgreSQL e histórico, verificação de login em duas etapas e cerca de 25 seções. Aprovado como ferramenta oficial.']],
   k:['HTML/CSS/JS','Node.js','Express','PostgreSQL','Python','Google Sheets API'],
@@ -491,7 +541,7 @@ const P=[
   so:'Uma plataforma com uma seção por etapa da operação, de recebimento e expedição a esteiras, backlog, planejamento de mão de obra e scorecard, construída sobre um motor de painéis reutilizável. Os dados chegam por coletores automáticos e sincronizações agendadas, ficam guardados em banco relacional e podem ser exibidos em modo TV na operação.',
   a:['Cerca de 25 seções e modo de exibição em TV','Node.js/Express, 33 endpoints, login em duas etapas','PostgreSQL com histórico','Coletores em Python e sincronizações agendadas','Árvore de KPIs, forecast e insights no navegador'],
   ch:['Julho: Pulso publicado como MVP','Julho: motor de painéis reutilizável','Setembro: servidor próprio e PostgreSQL','Setembro: login em duas etapas','Novembro: Score Card com sincronização diária']},
- {n:'Sentinela CCO',rs:'Reuniu o monitoramento de ocorrências e as ações corretivas numa central única de acesso aos sistemas da área.',im:['sentinela-1', 'sentinela-2', 'sentinela-3'],s:'Monitor de não conformidades e ocorrências, com registro e acompanhamento das ações corretivas.',d:[8,10],mo:'gate',
+ {n:'Sentinela CCO',rs:'Reuniu o monitoramento de ocorrências e as ações corretivas numa central única de acesso aos sistemas da área.',im:['sentinela-1', 'sentinela-login', 'sentinela-2', 'sentinela-3'],s:'Monitor de não conformidades e ocorrências, com registro e acompanhamento das ações corretivas.',d:[8,10],mo:'gate',
   rl:'Desenvolvedor. Também construí a central de acesso que reúne os sistemas da área.',
   k:['HTML/CSS/JS','Funções serverless','Google Sheets API','Google Slides API'],
   pb:'Não conformidades e ocorrências eram registradas sem um ponto central para acompanhar as ações, o que dificultava cobrar prazos e responsáveis.',
@@ -499,13 +549,13 @@ const P=[
   a:['Painel de monitoramento','Funções serverless compartilhadas','Registros em planilhas','Registro e acompanhamento de ações','Apresentações geradas automaticamente'],
   ch:['Central de acesso que reúne os sistemas']},
  {n:'Spot Driver',tbd:1,d:[9,12],y:2025,s:'Contribuição de setembro a dezembro de 2025. Descrição em preparação.',k:[],a:['','','','',''],ch:[]},
- {n:'HSE',rs:'Cada desvio registrado gera alerta automático por e-mail e alimenta o scorecard de segurança no Jarvis.',im:['hse-1', 'hse-2', 'hse-3'],s:'Observar para Proteger: registro digital de desvios de segurança, com fluxo de aprovação e alerta por e-mail.',d:[9,11],mo:'form',
+ {n:'HSE',rs:'Cada desvio registrado gera alerta automático por e-mail e alimenta o scorecard de segurança no Jarvis.',im:['hse-1', 'hse-login', 'hse-2', 'hse-3'],s:'Observar para Proteger: registro digital de desvios de segurança, com fluxo de aprovação e alerta por e-mail.',d:[9,11],mo:'form',
   rl:'Desenvolvedor.',
   k:['HTML/CSS/JS','Google Sheets API','E-mail'],
   pb:'Cada desvio de segurança observado precisava ser registrado, receber uma ação corretiva e chegar rapidamente a quem deve agir.',
   so:'Formulário digital de observação com fluxo de aprovação e alerta automático por e-mail a cada registro. Os registros alimentam o scorecard de segurança no Jarvis.',
   a:['Formulário de observação','Fluxo de aprovação','Registros em planilhas','Alerta automático por e-mail','Indicadores no scorecard do Jarvis'],ch:[]},
- {n:'Nexus: Auto Desk',rs:'Planta replicada em 3D a partir dos DWGs, com simulação do maquinário, em dez dias de desenvolvimento.',im:['nexus-1','nexus-2','nexus-3'],s:'Digital Twin da operação: replica a planta a partir dos desenhos DWG e simula maquinário e fluxo em 3D.',d:[10,10],mo:'dock',
+ {n:'Nexus: Auto Desk',rs:'Planta replicada em 3D a partir dos DWGs, com simulação do maquinário, em dez dias de desenvolvimento.',im:['nexus-1','jarvis-login','nexus-2','nexus-3'],s:'Digital Twin da operação: replica a planta a partir dos desenhos DWG e simula maquinário e fluxo em 3D.',d:[10,10],mo:'dock',
   rl:'Desenvolvedor.',
   k:['JavaScript','three.js','WebGPU','Path tracing','Blender/Cycles','Playwright'],
   pb:'Avaliar mudanças de layout e de fluxo exigia testar na própria operação, sem uma réplica fiel da planta e do maquinário para simular antes.',
@@ -565,7 +615,7 @@ for(let h=P.length-1;h>=0;h--)if(OCULTOS.includes(P[h].n)){P.splice(h,1);PID.spl
 $('pl').innerHTML=P.map((p,i)=>`<details class="pj${p.tbd?' tbd':''}${p.fut?' fut':''}" id="${PID[i]}"><summary><span class="no m">${pad(i+1)}</span><div><h3>${p.n}</h3><a class="hl" href="#${PID[i]}" aria-label="Link direto para ${p.n}" title="Link direto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></a><p class="sub">${p.s}</p>${p.rs?`<p class="rl">${p.rs}</p>`:''}</div>${stk(p,i)}<span class="pr m">${per(p)}</span><span class="tg" aria-hidden="true"></span></summary><div class="body"><div class="lk"><button type="button" class="cl m" data-id="${PID[i]}" aria-label="Copiar link de ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Copiar link</span></button><code class="lu m" hidden></code><a class="pa m" data-id="${PID[i]}" href="#${PID[i]}"></a></div>${body(p)}</div></details>`).join('');
 
 {const BASE=location.origin+location.pathname+'#';
-document.querySelectorAll('.pa').forEach(a=>{a.href=BASE+a.dataset.id;a.textContent=BASE.replace(/^https?:\/\//,'')+a.dataset.id});document.querySelectorAll('.hl').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');if(location.hash===id){const d=document.querySelector(id);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}else location.hash=id}));
+const URLS={'jarvis':'https://jarvis-production-692b.up.railway.app/','sentinela-cco':'https://setinela-cop.vercel.app/sentinela-cco.html','hse':'https://setinela-cop.vercel.app/hse/login.html','nexus':'https://jarvis-production-692b.up.railway.app/','absenteismo':'https://presencaops-production.up.railway.app/'};document.querySelectorAll('.pa').forEach(a=>{const u=URLS[a.dataset.id];if(!u){a.remove();return}a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=u.replace(/^https?:\/\//,'').replace(/\/$/,'')+' ↗'});document.querySelectorAll('.hl').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');if(location.hash===id){const d=document.querySelector(id);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}else location.hash=id}));
 const openH=(smooth)=>{const h=decodeURIComponent(location.hash.slice(1));if(!PID.includes(h))return;const d=document.getElementById(h);if(!d)return;d.open=true;requestAnimationFrame(()=>setTimeout(()=>d.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'}),60))};
 let lastH=location.hash;window.addEventListener('hashchange',()=>{lastH=location.hash;openH(true)});window.addEventListener('popstate',()=>{if(location.hash!==lastH){lastH=location.hash;openH(true)}});
 if(document.readyState==='complete')openH(false);else window.addEventListener('load',()=>openH(false));
@@ -659,6 +709,13 @@ if(!rm){
   addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);setTimeout(chk,900);setTimeout(chk,2500);
   a.style.pointerEvents='auto';a.addEventListener('click',()=>{if(!done){go();return}off();setTimeout(on,450)});}
 })();
+/* tom de cada marco: azul sobre o papel, off-white sobre o bloco e o círculo */
+(()=>{const a=$('art');if(!a)return;const blk=a.querySelector('.blk'),cir=a.querySelector('.cir');if(!blk||!cir)return;
+ const dark=(x,y)=>{const b=blk.getBoundingClientRect();if(x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom)return true;const c=cir.getBoundingClientRect(),r=c.width/2,dx=x-(c.left+r),dy=y-(c.top+r);if(dx*dx+dy*dy>r*r)return false;return x>=c.left+.374*c.width||y<=c.top+.438*c.width};
+ const tone=()=>a.querySelectorAll('.trl .tm').forEach(m=>{const f=m.getBoundingClientRect();m.classList.toggle('lt',!dark(f.left,f.top-10));const l=m.querySelector('.tl');if(l){const q=l.getBoundingClientRect();l.classList.toggle('lt',!dark(q.left+q.width/2,q.top+q.height/2))}});
+ tone();addEventListener('load',tone);addEventListener('resize',tone);setTimeout(tone,1600)})();
+/* retrato interativo */
+{const pt=document.getElementById('pt');if(pt){const orb=pt.querySelector('.orb'),lis=[...orb.children].filter(x=>x.tagName==='LI'),NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('aria-hidden','true');orb.prepend(sv);const lay=()=>{sv.innerHTML='';if(innerWidth<761)return;const R=pt.offsetWidth/2+12,n=lis.length,gap=Math.max(46,R*.42),X=R+34;lis.forEach((li,i)=>{const ly=(i-(n-1)/2)*gap,py=Math.max(-R*.9,Math.min(R*.9,ly*.82)),px=Math.sqrt(R*R-py*py),ex=X-14;li.style.setProperty('--lx',X+'px');li.style.setProperty('--ly',ly+'px');const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${px},${py} L${ex},${ly} L${X+8},${ly}`);const L=Math.hypot(ex-px,ly-py)+X+8-ex;p.style.setProperty('--l',L);p.style.setProperty('--i',i);const c=document.createElementNS(NS,'circle');c.setAttribute('cx',px);c.setAttribute('cy',py);c.setAttribute('r',4);c.style.setProperty('--i',i);sv.append(p,c)})};lay();addEventListener('resize',lay);const set=v=>{pt.classList.toggle('on',v);pt.setAttribute('aria-expanded',v);pt.style.marginBottom=v&&innerWidth<761?(orb.offsetHeight+30)+'px':''};pt.addEventListener('click',e=>{if(e.target.closest('.orb span'))return;set(!pt.classList.contains('on'))});pt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!pt.classList.contains('on'))}else if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(!pt.contains(e.target))set(false)})}}
 /* entrada ao rolar */
 const g=$('gantt');g.classList.add('rv');
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
@@ -761,7 +818,7 @@ const D={
 'Início do Nexus: Digital Twin da esteira':'Nexus kicks off: conveyor digital twin','Nexus: planta unificada com o maquinário':'Nexus: unified facility with machinery','HSE com alerta automático por e-mail':'HSE gets automatic e-mail alerts','Score Card no Jarvis, com sincronização diária':'Score Card in Jarvis, with daily sync','Gênesis: documento de arquitetura e cronograma para 2027':'Genesis: architecture document and 2027 roadmap',
 'Próximos passos':'Next steps','Agora':'Now','Imagens dos projetos':'Project images','Telas geradas a partir do código, com dados fictícios, revisadas antes de entrar.':'Screens rendered from the source code with fictitious data, reviewed before publishing.','Backend e V1 em janeiro, operação de teste em fevereiro e expansão até junho de 2027.':'Backend and V1 in January, a test run in February and rollout through June 2027.','Depois':'Later','Descrição, arquitetura, tecnologias e imagens do Spot Driver.':'Spot Driver description, architecture, technologies and images.',
 'Vamos':'Let’s','conversar?':'talk?','Perfil e canais de contato.':'Profile and contact channels.','Retrato em breve':'Portrait coming soon','Problemas reais.':'Real problems.','Soluções com tecnologia.':'Technology-driven solutions.',
-'Perfil':'Profile','Cargo':'Position','Associate Dados Pleno':'Data Associate (mid-level)','Formação':'Education','Logística e Tecnologia':'Logistics and Technology','Experiência':'Experience','Três anos de atuação profissional na área de dados do COP.':'Three years of professional experience on the COP data team.','Idiomas':'Languages','Inglês avançado (C1)':'Advanced English (C1)','Canais':'Channels',
+'Perfil':'Profile','Cargo':'Position','Associate Dados Pleno':'Data Associate (mid-level)','Formação':'Education','Logística e Tecnologia':'Logistics and Technology','Experiência':'Experience','Três anos de atuação profissional na área de dados do COP.':'Three years of professional experience on the COP data team.','Idiomas':'Languages','Inglês avançado (C1)':'Advanced English (C1)','Formação e capacitação':'Education and training','Formação':'Education','Certificação':'Certification','Idioma':'Language','Dados':'Data','Sistemas':'Systems','Logística e Tecnologia':'Logistics and Technology','Lean Six Sigma Yellow Belt (Udemy)':'Lean Six Sigma Yellow Belt (Udemy)','SQL, Python e PostgreSQL':'SQL, Python and PostgreSQL','React, Node.js e Docker':'React, Node.js and Docker','Canais':'Channels',
 'Dados, sistemas e interfaces':'Data, systems and interfaces','Prévia · dezembro de 2026':'Preview · December 2026',
 'Imagem ampliada':'Enlarged image','Imagem anterior':'Previous image','Próxima imagem':'Next image','Fechar':'Close','Idioma':'Language','Competências':'Skills','Engenharia de dados':'Data engineering','Desenvolvimento de sistemas':'Systems development','BI e indicadores':'BI and KPIs','Melhoria contínua':'Continuous improvement','Power BI · KPIs operacionais':'Power BI · operational KPIs','3 anos':'3 years','dados na operação':'data in operations','projetos no portfólio':'projects in this portfolio','ferramenta oficial da companhia':'company-approved official tool','commits em 2026':'commits in 2026','Trajetória':'Career path','Auxiliar Administrativo':'Administrative Assistant','Assistente de Operações':'Operations Assistant','Analista de Logística':'Logistics Analyst','Associate Operations Jr':'Operations Associate (junior)','Associate Dados Pleno':'Data Associate (mid-level)','Próximo capítulo':'Next chapter','Retrato de Roberto Barboza':'Portrait of Roberto Barboza','Copiar link':'Copy link','Link copiado':'Link copied','Copie o link ao lado':'Copy the link shown'
 };
