@@ -401,10 +401,10 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
 
 .pt{cursor:pointer;outline:none}
 .pt img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.pt:hover img,.pt.on img,.pt:focus-visible img{transform:scale(1.04)}
-.pt:focus-visible::before{border-width:2.5px}
+.pt:not(.tch):hover img,.pt.on img,.pt:not(.tch):focus-visible img{transform:scale(1.04)}
+.pt:not(.tch):focus-visible::before{border-width:2.5px}
 .pt::after{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.pt:hover::after,.pt.on::after,.pt:focus-visible::after{transform:rotate(120deg)}
+.pt:not(.tch):hover::after,.pt.on::after,.pt:not(.tch):focus-visible::after{transform:rotate(120deg)}
 .orb{list-style:none;margin:0;padding:0;position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
 .orb svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
 .orb path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:var(--l) var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset .35s ease-out;transition-delay:calc(var(--i)*60ms)}
@@ -412,9 +412,9 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
 .orb li{position:absolute;left:var(--lx);top:var(--ly);width:0;height:0}
 .orb span{position:absolute;left:0;top:0;transform:translate(8px,-50%);white-space:nowrap;padding:5px 10px 6px;background:#f1eee8;color:#101b30;border:1px solid #101b30;box-shadow:4px 4px 0 #101b30;font:500 12.5px/1.25 var(--sans,inherit);opacity:0;transition:opacity .28s,transform .35s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*60ms + 120ms)}
 .orb em{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#1249a6;margin-bottom:1px}
-.pt:hover .orb path,.pt.on .orb path,.pt:focus-visible .orb path{stroke-dashoffset:0}
-.pt:hover .orb circle,.pt.on .orb circle,.pt:focus-visible .orb circle{opacity:1}
-.pt:hover .orb span,.pt.on .orb span,.pt:focus-visible .orb span{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.pt:not(.tch):hover .orb path,.pt.on .orb path,.pt:not(.tch):focus-visible .orb path{stroke-dashoffset:0}
+.pt:not(.tch):hover .orb circle,.pt.on .orb circle,.pt:not(.tch):focus-visible .orb circle{opacity:1}
+.pt:not(.tch):hover .orb span,.pt.on .orb span,.pt:not(.tch):focus-visible .orb span{opacity:1;transform:translate(0,-50%);pointer-events:auto}
 .orb li:nth-child(2n) span{background:#1249a6;color:#f1eee8}
 .orb li:nth-child(2n) em{color:#c9d6f2}
 :root[data-theme=dark] .orb span{border-color:#f1eee8;box-shadow:4px 4px 0 #06112c}
@@ -425,7 +425,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
  .orb svg{display:none}
  .orb li{position:static;width:auto;height:auto}
  .orb span{position:static;display:block;white-space:normal;transform:translateY(6px)}
- .pt:hover .orb span,.pt.on .orb span,.pt:focus-visible .orb span{transform:none}
+ .pt:not(.tch):hover .orb span,.pt.on .orb span,.pt:not(.tch):focus-visible .orb span{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.orb *,.orb *::before,.orb *::after,.pt::after,.pt img{transition:none!important}}
 
@@ -521,7 +521,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wr
  </div>
 </section>
 </main>
-<footer><div class="in m"><span>Roberto Barboza</span><span>Dados, sistemas e interfaces</span><span>Prévia · dezembro de 2026</span></div></footer>
+<footer><div class="in m"><span>Roberto Barboza</span><span>Dados, sistemas e interfaces</span></div></footer>
 <div class="lbx" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button type="button" class="lp" aria-label="Imagem anterior">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button type="button" class="ln" aria-label="Próxima imagem">›</button><button type="button" class="lx" aria-label="Fechar">×</button></div>
 <script>
 {
@@ -715,7 +715,7 @@ if(!rm){
  const tone=()=>a.querySelectorAll('.trl .tm').forEach(m=>{const f=m.getBoundingClientRect();m.classList.toggle('lt',!dark(f.left,f.top-10));const l=m.querySelector('.tl');if(l){const q=l.getBoundingClientRect();l.classList.toggle('lt',!dark(q.left+q.width/2,q.top+q.height/2))}});
  tone();addEventListener('load',tone);addEventListener('resize',tone);setTimeout(tone,1600)})();
 /* retrato interativo */
-{const pt=document.getElementById('pt');if(pt){const orb=pt.querySelector('.orb'),lis=[...orb.children].filter(x=>x.tagName==='LI'),NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('aria-hidden','true');orb.prepend(sv);const lay=()=>{sv.innerHTML='';if(innerWidth<761)return;const R=pt.offsetWidth/2+12,n=lis.length,gap=Math.max(46,R*.42),X=R+34;lis.forEach((li,i)=>{const ly=(i-(n-1)/2)*gap,py=Math.max(-R*.9,Math.min(R*.9,ly*.82)),px=Math.sqrt(R*R-py*py),ex=X-14;li.style.setProperty('--lx',X+'px');li.style.setProperty('--ly',ly+'px');const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${px},${py} L${ex},${ly} L${X+8},${ly}`);const L=Math.hypot(ex-px,ly-py)+X+8-ex;p.style.setProperty('--l',L);p.style.setProperty('--i',i);const c=document.createElementNS(NS,'circle');c.setAttribute('cx',px);c.setAttribute('cy',py);c.setAttribute('r',4);c.style.setProperty('--i',i);sv.append(p,c)})};lay();addEventListener('resize',lay);const set=v=>{pt.classList.toggle('on',v);pt.setAttribute('aria-expanded',v);pt.style.marginBottom=v&&innerWidth<761?(orb.offsetHeight+30)+'px':''};pt.addEventListener('click',e=>{if(e.target.closest('.orb span'))return;set(!pt.classList.contains('on'))});pt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!pt.classList.contains('on'))}else if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(!pt.contains(e.target))set(false)})}}
+{const pt=document.getElementById('pt');if(pt){const orb=pt.querySelector('.orb'),lis=[...orb.children].filter(x=>x.tagName==='LI'),NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('aria-hidden','true');orb.prepend(sv);const lay=()=>{sv.innerHTML='';if(innerWidth<761)return;const R=pt.offsetWidth/2+12,n=lis.length,gap=Math.max(46,R*.42),X=R+34;lis.forEach((li,i)=>{const ly=(i-(n-1)/2)*gap,py=Math.max(-R*.9,Math.min(R*.9,ly*.82)),px=Math.sqrt(R*R-py*py),ex=X-14;li.style.setProperty('--lx',X+'px');li.style.setProperty('--ly',ly+'px');const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${px},${py} L${ex},${ly} L${X+8},${ly}`);const L=Math.hypot(ex-px,ly-py)+X+8-ex;p.style.setProperty('--l',L);p.style.setProperty('--i',i);const c=document.createElementNS(NS,'circle');c.setAttribute('cx',px);c.setAttribute('cy',py);c.setAttribute('r',4);c.style.setProperty('--i',i);sv.append(p,c)})};lay();addEventListener('resize',lay);const set=v=>{pt.classList.toggle('on',v);pt.setAttribute('aria-expanded',v);pt.style.marginBottom=v&&innerWidth<761?(orb.offsetHeight+30)+'px':''};pt.addEventListener('touchstart',()=>pt.classList.add('tch'),{passive:true});pt.addEventListener('click',e=>{if(!pt.classList.contains('tch')&&e.target.closest('.orb span'))return;const v=!pt.classList.contains('on');set(v);if(!v)pt.blur()});pt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!pt.classList.contains('on'))}else if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(!pt.contains(e.target)&&pt.classList.contains('on')){set(false);pt.blur()}})}}
 /* entrada ao rolar */
 const g=$('gantt');g.classList.add('rv');
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
@@ -819,7 +819,7 @@ const D={
 'Próximos passos':'Next steps','Agora':'Now','Imagens dos projetos':'Project images','Telas geradas a partir do código, com dados fictícios, revisadas antes de entrar.':'Screens rendered from the source code with fictitious data, reviewed before publishing.','Backend e V1 em janeiro, operação de teste em fevereiro e expansão até junho de 2027.':'Backend and V1 in January, a test run in February and rollout through June 2027.','Depois':'Later','Descrição, arquitetura, tecnologias e imagens do Spot Driver.':'Spot Driver description, architecture, technologies and images.',
 'Vamos':'Let’s','conversar?':'talk?','Perfil e canais de contato.':'Profile and contact channels.','Retrato em breve':'Portrait coming soon','Problemas reais.':'Real problems.','Soluções com tecnologia.':'Technology-driven solutions.',
 'Perfil':'Profile','Cargo':'Position','Associate Dados Pleno':'Data Associate (mid-level)','Formação':'Education','Logística e Tecnologia':'Logistics and Technology','Experiência':'Experience','Três anos de atuação profissional na área de dados do COP.':'Three years of professional experience on the COP data team.','Idiomas':'Languages','Inglês avançado (C1)':'Advanced English (C1)','Formação e capacitação':'Education and training','Formação':'Education','Certificação':'Certification','Idioma':'Language','Dados':'Data','Sistemas':'Systems','Logística e Tecnologia':'Logistics and Technology','Lean Six Sigma Yellow Belt (Udemy)':'Lean Six Sigma Yellow Belt (Udemy)','SQL, Python e PostgreSQL':'SQL, Python and PostgreSQL','React, Node.js e Docker':'React, Node.js and Docker','Canais':'Channels',
-'Dados, sistemas e interfaces':'Data, systems and interfaces','Prévia · dezembro de 2026':'Preview · December 2026',
+'Dados, sistemas e interfaces':'Data, systems and interfaces',
 'Imagem ampliada':'Enlarged image','Imagem anterior':'Previous image','Próxima imagem':'Next image','Fechar':'Close','Idioma':'Language','Competências':'Skills','Engenharia de dados':'Data engineering','Desenvolvimento de sistemas':'Systems development','BI e indicadores':'BI and KPIs','Melhoria contínua':'Continuous improvement','Power BI · KPIs operacionais':'Power BI · operational KPIs','3 anos':'3 years','dados na operação':'data in operations','projetos no portfólio':'projects in this portfolio','ferramenta oficial da companhia':'company-approved official tool','commits em 2026':'commits in 2026','Trajetória':'Career path','Auxiliar Administrativo':'Administrative Assistant','Assistente de Operações':'Operations Assistant','Analista de Logística':'Logistics Analyst','Associate Operations Jr':'Operations Associate (junior)','Associate Dados Pleno':'Data Associate (mid-level)','Próximo capítulo':'Next chapter','Retrato de Roberto Barboza':'Portrait of Roberto Barboza','Copiar link':'Copy link','Link copiado':'Link copied','Copie o link ao lado':'Copy the link shown'
 };
 const MO={jan:'Jan',fev:'Feb',mar:'Mar',abr:'Apr',mai:'May',jun:'Jun',jul:'Jul',ago:'Aug',set:'Sep',out:'Oct',nov:'Nov',dez:'Dec'};
